@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FaceAI module</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg:#0f1420;
+            --card:#18202f;
+            --line:#2b3750;
+            --fg:#e8edf6;
+            --mut:#92a0b8;
+            --acc:#6cc7ff;
+            --warn:#ffb454;
+            --bad:#ff7a7a}
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0 auto;
+            max-width: 560px;
+            padding: 12px;
+            background: var(--bg);
+            color: var(--fg);
+            font: 14px/1.45 "Trebuchet MS", system-ui, sans-serif;
+        }
+        h1 {
+            font-size: 19px;
+            margin: 4px 0 10px;
+            font-weight: 700;
+        }
+        h1 small {
+            font-weight: 400;
+            color: var(--mut);
+            font-size: 13px;
+        }
+        #stage {
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        canvas.mir {
+            transform: scaleX(-1);
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0;
+            align-items: center;
+            color: var(--mut);
+        }
+        button {
+            background: var(--card);
+            color: var(--fg);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font: inherit;
+        }
+        button:focus-visible, input:focus-visible {
+            outline: 2px solid var(--acc);
+        }
+        button.on {
+            border-color: var(--acc);
+            color: var(--acc);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .c {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 8px;
+            min-width: 0;
+        }
+        .c b {
+            display: block;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+        .c span {
+            font-size: 12px;
+            color: var(--mut);
+        }
+        #log {
+            margin-top: 10px;
+            color: var(--mut);
+            white-space: pre-wrap;
+            font-size: 13px;
+        }
+        input[type=range] {
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <h1>FaceAI module <small>tracking, motion sensing, speed simulation</small></h1>
+    <div id="stage"><canvas id="cv" width="480" height="360"></canvas></div>
+    <div class="row"> <button id="bCam">Camera</button><button id="bSim">Simulator</button> <button id="bMP">Landmarks (online)</button><button id="bSen">Sensors</button><button id="bExp">Export JSON</button>
+    </div>
+    <div class="row">Simulator speed <input id="spd" type="range" min="1" max="12" value="3" aria-label="Simulator speed"><span id="spdv">3×</span></div>
+    <div class="grid" id="grid"></div>
+    <div id="log">Choose Camera to track your face, or Simulator to stress-test fast movement with known ground truth.</div>
+    <script>
+        const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), log = s => $('log').textContent = s;
+
+        /* 1D constant-velocity Kalman filter (white-noise acceleration model) */
+        class KF {
+            constructor(q = 40000, r = 2) {
+                this.q = q;
+                this.r = r;
+                this.x = 0;
+                this.v = 0;
+                this.P = [[10, 0], [0, 100]];
+                this.init = false
+            }
+            reset(x) {
+                this.x = x;
+                this.v = 0;
+                this.P = [[10, 0], [0, 100]];
+                this.init = true
+            }
+            predict(dt) {
+                const P = this.P,
+                q = this.q;
+                this.x += this.v * dt;
+                this.P = [
+                    [
+                        P[0][0] + dt * (P[1][0] + P[0][1]) + dt * dt * P[1][1] + q * dt ** 4 / 4,
+                        P[0][1] + dt * P[1][1] + q * dt ** 3 / 2
+                    ],
+                    [P[1][0] + dt * P[1][1] + q * dt ** 3 / 2, P[1][1] + q * dt * dt]
+                ]
+            }
+            update(z) {
+                const P = this.P,
+                S = P[0][0] + this.r,
+                k0 = P[0][0] / S,
+                k1 = P[1][0] / S,
+                y = z - this.x;
+                this.x += k0 * y;
+                this.v += k1 * y;
+                this.P = [
+                    [(1 - k0) * P[0][0], (1 - k0) * P[0][1]],
+                    [P[1][0] - k1 * P[0][0], P[1][1] - k1 * P[0][1]]
+                ]
+            }
+        }
+
+        /* Built-in tracker: adaptive YCbCr skin mask + mean-shift on a search window + image moments */
+        class Skin {
+            constructor() {
+                this.reset()
+            }
+            reset() {
+                this.cb = [77, 127];
+                this.cr = [133, 173];
+                this.mc = null
+            }
+            adapt(z) {
+                if (!this.mc)
+                    this.mc = {
+                        cb: z.cb,
+                        cr: z.cr
+                    };
+                else {
+                    this.mc.cb += .1 * (z.cb - this.mc.cb);
+                    this.mc.cr += .1 * (z.cr - this.mc.cr)
+                }
+                this.cb = [Math.max(70, this.mc.cb - 15), Math.min(135, this.mc.cb + 15)];
+                this.cr = [Math.max(125, this.mc.cr - 15), Math.min(180, this.mc.cr + 15)]
+            }
+            scan(d, W, x0, y0, x1, y1) {
+                let m = 0,
+                sx = 0,
+                sy = 0,
+                sxx = 0,
+                syy = 0,
+                sxy = 0,
+                scb = 0,
+                scr = 0;
+                const[b0, b1] = this.cb,
+                [r0, r1] = this.cr;
+                for (let y = y0; y < y1; y++)
+                    for (let x = x0, i = (y * W + x0) * 4; x < x1; x++, i += 4) {
+                        const R = d[i],
+                        G = d[i + 1],
+                        B = d[i + 2],
+                        Y = .299 * R + .587 * G + .114 * B;
+                        if (Y < 18 || Y > 245)
+                            continue;
+                        const cb = 128 - .169 * R - .331 * G + .5 * B,
+                        cr = 128 + .5 * R - .419 * G - .081 * B;
+                        if (cb < b0 || cb > b1 || cr < r0 || cr > r1)
+                            continue;
+                        m++;
+                        sx += x;
+                        sy += y;
+                        sxx += x * x;
+                        syy += y * y;
+                        sxy += x * y;
+                        scb += cb;
+                        scr += cr
+                    }
+                return {
+                    m,
+                    sx,
+                    sy,
+                    sxx,
+                    syy,
+                    sxy,
+                    scb,
+                    scr
+                }
+            }
+            measure(d, W, H, pred) {
+                const r = pred ? {
+                    x: pred.x,
+                    y: pred.y,
+                    w: pred.w * 1.8,
+                    h: pred.h * 1.8
+                } : {
+                    x: W / 2,
+                    y: H / 2,
+                    w: W * 2,
+                    h: H * 2
+                };
+                let S;
+                for (let it = 0; it < (pred ? 3 : 1); it++) {
+                    const x0 = clamp(Math.round(r.x - r.w / 2), 0, W),
+                    x1 = clamp(Math.round(r.x + r.w / 2), 0, W),
+                    y0 = clamp(Math.round(r.y - r.h / 2), 0, H),
+                    y1 = clamp(Math.round(r.y + r.h / 2), 0, H);
+                    if (x1 - x0 < 4 || y1 - y0 < 4)
+                        return null;
+                    S = this.scan(d, W, x0, y0, x1, y1);
+                    if (S.m < 30)
+                        return null;
+                    r.x = S.sx / S.m;
+                    r.y = S.sy / S.m
+                }
+                const mx = S.sx / S.m,
+                my = S.sy / S.m,
+                vx = S.sxx / S.m - mx * mx,
+                vy = S.syy / S.m - my * my,
+                cxy = S.sxy / S.m - mx * my;
+                const w = 4 * Math.sqrt(Math.max(vx, 1)),
+                h = 4 * Math.sqrt(Math.max(vy, 1));
+                return {
+                    x: mx,
+                    y: my,
+                    w,
+                    h,
+                    roll: .5 * Math.atan2(2 * cxy, vx - vy),
+                    conf: clamp(S.m / (Math.PI / 4 * w * h), 0, 1),
+                    cb: S.scb / S.m,
+                    cr: S.scr / S.m
+                }
+            }
+        }
+
+        /* Motion sensing from the image: block-matching optical flow on a 3x3 grid over the face box */
+        function gray(d, n) {
+            const g = new Uint8Array(n);
+            for (let i = 0, j = 0; j < n; i += 4, j++)
+                g[j] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+            return g
+        }
+        function flow(a, b, W, H, bx) {
+            const o = {
+                dx: 0,
+                dy: 0,
+                sat: false,
+                n: 0
+            };
+            if (!a || a.length !== b.length)
+                return o;
+            const B = 8,
+            R = 6;
+            let sx = 0,
+            sy = 0;
+            for (let j = -1; j <= 1; j++)
+                for (let i = -1; i <= 1; i++) {
+                    const x0 = Math.round(bx.x + i * bx.w / 3) - 4,
+                    y0 = Math.round(bx.y + j * bx.h / 3) - 4;
+                    if (x0 < R || y0 < R || x0 + B + R >= W || y0 + B + R >= H)
+                        continue;
+                    let best = 1e9,
+                    mx = 0,
+                    my = 0;
+                    for (let dy = -R; dy <= R; dy++)
+                        for (let dx = -R; dx <= R; dx++) {
+                            let s = 0;
+                            for (let y = 0; y < B; y += 2)
+                                for (let x = 0; x < B; x += 2) {
+                                    const t = a[(y0 + y) * W + x0 + x] - b[(y0 + y + dy) * W + x0 + x + dx];
+                                    s += t < 0 ? -t : t
+                                }
+                            if (s < best || (s === best && Math.abs(dx) + Math.abs(dy) < Math.abs(mx) + Math.abs(my))) {
+                                best = s;
+                                mx = dx;
+                                my = dy
+                            }
+                        }
+                    sx += mx;
+                    sy += my;
+                    o.n++;
+                    if (Math.abs(mx) === R || Math.abs(my) === R)
+                        o.sat = true
+                }
+            if (o.n) {
+                o.dx = sx / o.n;
+                o.dy = sy / o.n
+            }
+            return o
+        }
+
+        /* Engine: detect -> Kalman track -> flow fusion -> predict through dropouts -> re-acquire */
+        class Engine {
+            constructor() {
+                this.kx = new KF();
+                this.ky = new KF();
+                this.skin = new Skin();
+                this.w = 0;
+                this.h = 0;
+                this.roll = 0;
+                this.lost = 0;
+                this.t0 = 0;
+                this.pg = null
+            }
+            step(img, W, H, t, zIn) {
+                const dt = this.t0 ? clamp((t - this.t0) / 1000, .001, .25) : 1 / 30;
+                this.t0 = t;
+                let pred = null;
+                if (this.kx.init) {
+                    this.kx.predict(dt);
+                    this.ky.predict(dt);
+                    pred = {
+                        x: this.kx.x,
+                        y: this.ky.x,
+                        w: this.w,
+                        h: this.h
+                    }
+                }
+                let z = zIn;
+                const mode = zIn ? 'landmarks' : 'built-in';
+                if (!z) {
+                    z = this.skin.measure(img.data, W, H, pred);
+                    if (pred && (!z || z.conf < .4)) {
+                        const f = this.skin.measure(img.data, W, H, null);
+                        if (f && f.conf >= .4)
+                            z = f
+                    }
+                }
+                if (z && z.conf < .3)
+                    z = null;
+                const g = gray(img.data, W * H);
+                let fl = {
+                    dx: 0,
+                    dy: 0,
+                    sat: false,
+                    n: 0
+                };
+                if (z) {
+                    if (!this.kx.init || this.lost > .8) {
+                        this.kx.reset(z.x);
+                        this.ky.reset(z.y);
+                        this.w = z.w;
+                        this.h = z.h
+                    } else {
+                        this.kx.update(z.x);
+                        this.ky.update(z.y);
+                        this.w += .4 * (z.w - this.w);
+                        this.h += .4 * (z.h - this.h);
+                        fl = flow(this.pg, g, W, H, {
+                            x: this.kx.x,
+                            y: this.ky.x,
+                            w: this.w,
+                            h: this.h
+                        });
+                        if (fl.n && !fl.sat) {
+                            this.kx.v += .25 * (fl.dx / dt - this.kx.v);
+                            this.ky.v += .25 * (fl.dy / dt - this.ky.v)
+                        }
+                    }
+                    this.roll += .5 * (z.roll - this.roll);
+                    this.lost = 0;
+                    if (!zIn && z.conf > .6)
+                        this.skin.adapt(z)
+                } else
+                    if (this.kx.init) {
+                        this.lost += dt;
+                        this.kx.v *= .92;
+                        this.ky.v *= .92;
+                        if (this.lost > 1.5) {
+                            this.kx.init = false;
+                            this.skin.reset()
+                        }
+                    }
+                this.pg = g;
+                const f = this.kx.init;
+                return {
+                    t,
+                    mode,
+                    found: !!z,
+                    tracking: f,
+                    predicted: f && !z,
+                    conf: z ? z.conf : 0,
+                    x: this.kx.x,
+                    y: this.ky.x,
+                    w: this.w,
+                    h: this.h,
+                    roll: this.roll,
+                    vx: this.kx.v,
+                    vy: this.ky.v,
+                    speed: Math.hypot(this.kx.v, this.ky.v) / Math.max(W, H),
+                    flow: fl,
+                    pose: z && z.pose,
+                    blink: z && z.blink,
+                    jaw: z && z.jaw,
+                    meas: z
+                }
+            }
+        }
+
+        /* Optional landmark upgrade: MediaPipe Face Landmarker, loaded at runtime (needs internet once) */
+        const MP = {
+            ready: false,
+            loading: false,
+            lm: null,
+            async load() {
+                if (this.ready || this.loading)
+                    return;
+                this.loading = true;
+                log('Loading landmark model (needs internet)…');
+                try {
+                    const V = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',
+                    m = await import (V + '/vision_bundle.mjs'),
+                    fs = await m.FilesetResolver.forVisionTasks(V + '/wasm');
+                    this.m = await m.FaceLandmarker.createFromOptions(
+                        fs,
+                        {
+                            baseOptions: {
+                                modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+                                delegate: 'GPU'
+                            },
+                            runningMode: 'VIDEO',
+                            numFaces: 1,
+                            outputFaceBlendshapes: true,
+                            outputFacialTransformationMatrixes: true
+                        }
+                    );
+                    this.ready = true;
+                    log('Landmark model ready.')
+                } catch (e) {
+                    log('Landmarks unavailable (' + e.message + '). The built-in tracker keeps running.')
+                }
+                this.loading = false
+            },
+            measure(video, t, W, H) {
+                if (!this.ready)
+                    return null;
+                let r;
+                try {
+                    r = this.m.detectForVideo(video, t)
+                } catch (e) {
+                    return null
+                }
+                const L = r.faceLandmarks && r.faceLandmarks[0];
+                if (!L) {
+                    this.lm = null;
+                    return null
+                }
+                let a = 1,
+                b = 0,
+                c = 1,
+                d = 0;
+                for (const p of L) {
+                    if (p.x < a)
+                        a = p.x;
+                    if (p.x > b)
+                        b = p.x;
+                    if (p.y < c)
+                        c = p.y;
+                    if (p.y > d)
+                        d = p.y
+                }
+                const z = {
+                    x: (a + b) / 2 * W,
+                    y: (c + d) / 2 * H,
+                    w: (b - a) * W,
+                    h: (d - c) * H,
+                    roll: 0,
+                    conf: 1
+                },
+                M = r.facialTransformationMatrixes && r.facialTransformationMatrixes[0];
+                if (M) {
+                    const q = M.data,
+                    D = 180 / Math.PI;
+                    z.pose = {
+                        pitch: Math.atan2(q[6], q[10]) * D,
+                        yaw: Math.asin(clamp(-q[2], -1, 1)) * D,
+                        roll: Math.atan2(q[1], q[0]) * D
+                    };
+                    z.roll = z.pose.roll / D
+                }
+                const B = r.faceBlendshapes && r.faceBlendshapes[0];
+                if (B) {
+                    const g = n => (B.categories.find(k => k.categoryName === n) || {}).score || 0;
+                    z.blink = (g('eyeBlinkLeft') + g('eyeBlinkRight')) / 2;
+                    z.jaw = g('jawOpen')
+                }
+                this.lm = L;
+                return z
+            }
+        };
+
+        /* Device motion sensors (accelerometer + gyroscope) */
+        const Sen = {
+            rot: 0,
+            acc: 0,
+            moving: false,
+            on: false,
+            async start() {
+                try {
+                    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission && await DeviceMotionEvent.requestPermission() !== 'granted')
+                        return log('Sensor permission denied.')
+                } catch (e) {
+                    return log('Sensors unavailable here.')
+                }
+                if (this.on)
+                    return;
+                this.on = true;
+                addEventListener(
+                    'devicemotion',
+                    e => {
+                        const r = e.rotationRate || {},
+                        a = e.acceleration || {};
+                        this.rot = Math.hypot(r.alpha || 0, r.beta || 0, r.gamma || 0);
+                        this.acc = Math.hypot(a.x || 0, 
