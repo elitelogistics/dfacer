@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b12"><meta name="description" content="DNYF Facer local-first facial movement analysis studio"><title>DNYF Facer — Facial Intelligence Studio</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b12"><meta name="description" content="DNYF Facer V4.0 local-first face geometry, appearance simulation and avatar studio"><title>DNYF Facer V4.0 — Face Geometry & Appearance Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#070b12;--panel:#101827;--panel-2:#141f31;--panel-3:#1a2940;--line:#26364d;--line-soft:#1b2a3e;--fg:#eef4ff;--muted:#91a3bb;--muted-2:#647892;--cyan:#71ddf4;--cyan-2:#31b8db;--violet:#a78bfa;--lime:#a3e6a0;--amber:#f4bf73;--red:#ff8888;--radius:18px;--shadow:0 18px 50px rgba(0,0,0,.22)}
 *{box-sizing:border-box} [hidden]{display:none!important} html{min-height:100%;background:var(--bg)} body{margin:0;background:radial-gradient(ellipse at 12% -10%,rgba(49,184,219,.13),transparent 34%),radial-gradient(ellipse at 100% 0%,rgba(167,139,250,.10),transparent 30%),var(--bg);color:var(--fg);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -26,6 +26,11 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
 @media(max-width:760px){.app{display:block}.sidebar{display:none}.workspace{padding:20px 14px 96px}.topbar{margin-bottom:20px;align-items:flex-start}.top-actions{gap:6px}.top-actions .status-pill{display:none}.brand-mobile{display:flex;align-items:center;gap:9px}.brand-mobile .brand-mark{width:34px;height:34px;border-radius:11px;font-size:16px}.brand-mobile .brand-name{font-size:12px}.topbar-title{display:flex;align-items:center;gap:11px}.topbar-title .eyebrow{font-size:9px}.topbar-title h1{font-size:22px}.live-layout,.sim-layout,.think-layout,.settings-layout{grid-template-columns:1fr}.live-side{grid-template-columns:1fr 1fr}.live-side .panel:first-child{grid-column:1/-1}.quick-metrics{gap:7px}.metric{padding:11px}.metric b{font-size:18px}.panel{padding:14px;border-radius:15px}.section-head{margin-bottom:13px}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;z-index:20;left:0;right:0;bottom:0;padding:7px max(8px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));background:rgba(7,12,21,.94);backdrop-filter:blur(20px);border-top:1px solid var(--line);gap:2px}.mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:var(--muted-2);padding:5px 1px;border-radius:9px;font-size:9px}.mobile-nav button .nav-icon{font-size:16px}.mobile-nav button.on{color:var(--cyan);background:rgba(113,221,244,.08)}.field input:not([type=range]),.field select{min-width:112px}.grid{gap:7px}.c{padding:10px}.c b{font-size:15px}}
 @media(max-width:430px){.live-side{grid-template-columns:1fr}.live-side .panel:first-child{grid-column:auto}.quick-metrics .metric b{font-size:16px}.quick-metrics .metric span{font-size:9px}.metrics-grid{grid-template-columns:1fr 1fr}.stage-tools{right:8px;top:8px}.stage-tools button{width:33px;height:32px}.stage-status{left:8px;top:8px}.primary-actions{gap:7px}.btn{padding:9px 11px}.top-actions .btn{font-size:10px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* V4.0 Appearance & Geometry Studio */
+.v4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.v4-preview{width:100%;max-height:360px;object-fit:contain;background:#050a12;border:1px solid var(--line);border-radius:13px;display:block;min-height:140px}.v4-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v4-control{padding:10px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(5,12,22,.3)}.v4-control label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.v4-control input{width:100%;accent-color:var(--cyan)}.v4-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.v4-stat{padding:10px;border:1px solid var(--line-soft);border-radius:11px}.v4-stat b{display:block;font-size:16px}.v4-stat span{font-size:10px;color:var(--muted)}.v4-note{font-size:11px;color:var(--muted);line-height:1.55}.v4-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.v4-file{display:block;width:100%;padding:10px;border:1px dashed #435a76;border-radius:11px;color:var(--muted);font-size:11px}.v4-avatar{width:100%;max-height:300px;background:#080e18;border:1px solid var(--line);border-radius:13px;display:block}.v4-match{font-size:28px;font-weight:850;letter-spacing:-.04em;color:var(--cyan)}
+@media(max-width:900px){.v4-grid{grid-template-columns:1fr}}@media(max-width:600px){.v4-controls{grid-template-columns:1fr}.v4-preview{max-height:280px}}
+
 </style>
 </head>
 <body>
@@ -38,6 +43,7 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
    <button data-t="met"><span class="nav-icon">▥</span>Analytics<span class="nav-count">01</span></button>
    <button data-t="thinking"><span class="nav-icon">✧</span>@Thinking<span class="nav-count">AI</span></button>
    <button data-t="sim"><span class="nav-icon">⌁</span>Simulation lab</button>
+   <button data-t="studio"><span class="nav-icon">◈</span>Face studio<span class="nav-count">V4</span></button>
   </nav>
   <div class="nav-label">System</div>
   <nav aria-label="System navigation">
@@ -121,6 +127,45 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
    </div><div class="sim-side"><div class="sim-info"><div style="font-size:18px">ⓘ</div><div><b>How the test works</b>The simulated face follows a known Lissajous path. The red reference cross indicates its true centre; the tracker output is compared to that position.</div></div>
     <div class="metric"><div class="metric-top"><span>MEAN POSITION ERROR</span></div><b id="rm">–</b><span>Root-mean-square error · px</span></div><div class="metric"><div class="metric-top"><span>MAXIMUM ERROR</span></div><b id="mx">–</b><span>Largest observed distance · px</span></div><div class="metric"><div class="metric-top"><span>LOST FRAME RATE</span></div><b id="ls">–</b><span>Frames without a detection</span></div>
    </div></div>
+  </section>
+
+
+  <section class="tab" id="t-studio" hidden>
+   <div class="section-head"><div><h2>Face geometry & appearance studio</h2><p>Compare measurable facial proportions, simulate image appearance and render a geometry-guided avatar.</p></div><span class="panel-kicker">V4.0 · LOCAL IMAGE LAB</span></div>
+   <div class="panel" style="margin-bottom:14px"><div class="panel-head"><div><div class="panel-kicker">Input images</div><h2 style="margin-top:4px">Primary face and comparison face</h2></div><span class="status-pill">IMAGE PROCESSING</span></div>
+    <div class="v4-grid">
+     <div><h3>Image A · Primary</h3><input class="v4-file" id="v4ImageA" type="file" accept="image/*"><img id="v4PreviewA" class="v4-preview" alt="Primary source image" hidden><canvas id="v4PreviewCanvasA" class="v4-preview" width="640" height="480" hidden></canvas><p class="v4-note" id="v4StatusA">Choose a clear, front-facing image with one visible face.</p><div class="v4-results" id="v4StatsA"></div></div>
+     <div><h3>Image B · Comparison</h3><input class="v4-file" id="v4ImageB" type="file" accept="image/*"><img id="v4PreviewB" class="v4-preview" alt="Comparison source image" hidden><canvas id="v4PreviewCanvasB" class="v4-preview" width="640" height="480" hidden></canvas><p class="v4-note" id="v4StatusB">Optional: add a second image to compare geometric proportions.</p><div class="v4-results" id="v4StatsB"></div></div>
+    </div>
+    <div class="v4-actions"><button class="btn primary" id="v4Analyze">Analyze facial geometry</button><button class="btn" id="v4Compare">Compare A and B</button></div><p class="v4-note" id="v4ModelStatus">Landmark analysis uses the MediaPipe Face Landmarker model and requires network access to load. No image is uploaded to a DNYF server by this feature.</p>
+    <div class="panel flat" style="margin-top:12px"><div class="panel-kicker">Geometry comparison</div><div id="v4MatchScore" class="v4-match">Not calculated</div><p id="v4MatchReasons" class="v4-note">Upload two images and analyze both to receive a transparent comparison of normalized facial proportions. This is not identity verification.</p></div>
+   </div>
+   <div class="v4-grid">
+    <div class="panel"><div class="panel-head"><div><div class="panel-kicker">Appearance simulation</div><h2 style="margin-top:4px">Colour, light and texture controls</h2></div></div>
+     <p class="v4-note">These are whole-image preview filters, not a skin-only segmentation or a measurement of a person's natural skin colour.</p>
+     <div class="v4-controls">
+      <div class="v4-control"><label>Hue shift <b id="v4HueVal">0°</b></label><input id="v4Hue" type="range" min="-180" max="180" value="0"></div>
+      <div class="v4-control"><label>Saturation <b id="v4SatVal">100%</b></label><input id="v4Sat" type="range" min="0" max="200" value="100"></div>
+      <div class="v4-control"><label>Brightness <b id="v4BrightVal">100%</b></label><input id="v4Bright" type="range" min="50" max="160" value="100"></div>
+      <div class="v4-control"><label>Contrast <b id="v4ContrastVal">100%</b></label><input id="v4Contrast" type="range" min="50" max="180" value="100"></div>
+      <div class="v4-control"><label>Softness / blur <b id="v4BlurVal">0px</b></label><input id="v4Blur" type="range" min="0" max="6" value="0" step="0.5"></div>
+      <div class="v4-control"><label>Sharpen preview <b id="v4SharpVal">0</b></label><input id="v4Sharp" type="range" min="0" max="100" value="0"></div>
+     </div>
+     <div class="v4-actions"><button class="btn" id="v4ResetFilters">Reset filters</button><button class="btn primary" id="v4ExportImage">Export processed image</button></div>
+    </div>
+    <div class="panel"><div class="panel-head"><div><div class="panel-kicker">Geometry-guided avatar</div><h2 style="margin-top:4px">Synthetic face output</h2></div></div>
+     <canvas id="v4Avatar" class="v4-avatar" width="480" height="480"></canvas><p class="v4-note" id="v4AvatarReasons">Avatar uses a generic vector template adjusted by detected proportions. It is a stylized simulation, not a reconstruction of the person's exact face.</p>
+     <div class="v4-actions"><button class="btn primary" id="v4RenderAvatar">Render avatar</button><button class="btn" id="v4ExportAvatar">Export avatar PNG</button></div>
+    </div>
+   </div>
+   <div class="panel" style="margin-top:14px"><div class="panel-head"><div><div class="panel-kicker">Media encoding</div><h2 style="margin-top:4px">Compression and output sizing</h2></div></div>
+    <div class="v4-controls">
+     <div class="v4-control"><label>Output width <b id="v4WidthVal">720 px</b></label><input id="v4Width" type="range" min="160" max="1920" step="40" value="720"></div>
+     <div class="v4-control"><label>JPEG / WebP quality <b id="v4QualityVal">82%</b></label><input id="v4Quality" type="range" min="20" max="100" value="82"></div>
+    </div>
+    <div class="v4-actions"><select id="v4Format" class="btn" aria-label="Output format"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select><button class="btn primary" id="v4Compress">Compress and export</button></div><p class="v4-note" id="v4CompressInfo">Select an image first. Export reports actual output dimensions and file size.</p>
+   </div>
+   <div class="disclaimer" style="margin-top:14px">Facial geometry comparison is an approximate visual-feature comparison. It must not be used to identify, authenticate, screen, or make consequential decisions about a person. Lighting, pose, camera lens, expression, occlusion and image quality can change the measurements. Appearance controls alter rendered pixels and do not establish biological skin properties.</div>
   </section>
 
   <section class="tab" id="t-set" hidden>
@@ -275,67 +320,40 @@ const Sen={rot:0,acc:0,moving:false,on:false,
    These are measurements of visible movement, not claims about a person's internal emotional state. */
 class TemporalIntelligence{
  constructor(){this.reset()}
- reset(){
-  this.ema={};this.history=[];this.blinks=[];this.lastBlink=0;
-  this.lastPattern='';this.candidatePattern='';this.candidateSince=0;
-  this.patternSince=0;this.events=[];this.latest=null;this.lastUpdate=0;
-  this.lastBlinkEvent=0;
- }
+ reset(){this.ema={};this.history=[];this.blinks=[];this.lastBlink=0;this.lastPattern='';this.patternSince=0;this.events=[];this.latest=null}
  update(s,videoEl){
-  const now=Number.isFinite(s.t)?s.t:performance.now(),b=s.bs||{};
-  const g=n=>clamp(Number.isFinite(+b[n])?+b[n]:0,0,1);
-  const avg=(a,c)=>(g(a)+g(c))/2;
-  const raw={
-   smile:avg('mouthSmileLeft','mouthSmileRight'),jawOpen:g('jawOpen'),
+  const now=s.t, b=s.bs||{}, g=n=>b[n]||0, avg=(a,c)=>(g(a)+g(c))/2;
+  const signals={smile:avg('mouthSmileLeft','mouthSmileRight'),jawOpen:g('jawOpen'),
    browRaise:(g('browInnerUp')+avg('browOuterUpLeft','browOuterUpRight'))/2,
    browLower:avg('browDownLeft','browDownRight'),frown:avg('mouthFrownLeft','mouthFrownRight'),
    blink:avg('eyeBlinkLeft','eyeBlinkRight'),eyeWide:avg('eyeWideLeft','eyeWideRight'),
    squint:avg('eyeSquintLeft','eyeSquintRight'),pucker:g('mouthPucker'),
    smileLeft:g('mouthSmileLeft'),smileRight:g('mouthSmileRight'),
-   blinkLeft:g('eyeBlinkLeft'),blinkRight:g('eyeBlinkRight')
-  };
-  const dt=this.lastUpdate?clamp(now-this.lastUpdate,1,1000):33;
-  const alpha=1-Math.exp(-dt/180);
-  for(const [k,v] of Object.entries(raw))this.ema[k]=(this.ema[k]??v)+(v-(this.ema[k]??v))*alpha;
-  this.lastUpdate=now;
-  const e=this.ema,asym=Math.abs(e.smileLeft-e.smileRight);
-  const blinkEdge=e.blink>.72&&this.lastBlink<.48&&now-this.lastBlinkEvent>180;
-  if(blinkEdge){this.blinks.push(now);this.lastBlinkEvent=now;this.events.push({type:'blink',t:now,detail:'Bilateral eye-closure signal crossed the event threshold.'})}
+   blinkLeft:g('eyeBlinkLeft'),blinkRight:g('eyeBlinkRight')};
+  for(const [k,v] of Object.entries(signals))this.ema[k]=(this.ema[k]??v)*.68+v*.32;
+  const e=this.ema, asym=Math.abs(e.smileLeft-e.smileRight),blinkEdge=e.blink>.68&&this.lastBlink<.45;
+  if(blinkEdge){this.blinks.push(now);this.events.push({type:'blink',t:now});}
   this.lastBlink=e.blink;
-  this.blinks=this.blinks.filter(t=>now-t<60000);
-  this.events=this.events.filter(x=>now-x.t<120000);
-  const candidate=e.smile>.52?'smile-dominant':e.jawOpen>.52?'jaw-open':e.browRaise>.48?'brow-raised':e.browLower>.52?'brow-lowered':e.frown>.38?'lip-corners-lowered':e.pucker>.52?'lip-pursed':e.eyeWide>.55?'eyes-widened':e.blink>.74?'eyes-closed':'neutral-like';
-  if(candidate!==this.candidatePattern){this.candidatePattern=candidate;this.candidateSince=now}
-  if(candidate!==this.lastPattern&&now-this.candidateSince>=180){
-   const previous=this.lastPattern;this.lastPattern=candidate;this.patternSince=now;
-   this.events.push({type:'pattern-change',from:previous||null,pattern:candidate,t:now,detail:'Smoothed visible-signal pattern remained above its transition threshold.'});
-  }
-  const L=(s.mode==='landmarks'&&MP.ready)?MP.lm:null;
-  const gaze=this.estimateGaze(L),quality=this.quality(videoEl,s);
-  const resolutionScore=videoEl&&videoEl.videoWidth>=640&&videoEl.videoHeight>=360?1:videoEl&&videoEl.videoWidth>=320&&videoEl.videoHeight>=240?.78:.5;
-  const qualityScore=!s.found?0:clamp((s.conf*.72+resolutionScore*.18+(L?.1:0)),0,1);
-  const recent=this.history.slice(-89),changes=recent.reduce((n,x,i)=>n+(i>0&&x.pattern!==recent[i-1].pattern?1:0),0);
-  const stability=recent.length>1?clamp(1-changes/(recent.length-1),0,1):0;
-  const out={signals:{...e},rawSignals:raw,pattern:this.lastPattern||candidate,
-   patternDurationMs:Math.max(0,now-this.patternSince),blinkRatePerMinute:this.blinks.length,
-   smileAsymmetry:asym,smileSymmetry:Math.max(0,1-asym),gaze,quality,qualityScore,
-   stability,events:this.events.slice(-20),sampleIntervalMs:dt};
-  this.history.push({t:now,pattern:out.pattern});if(this.history.length>90)this.history.shift();
-  this.latest=out;return out;
+  this.blinks=this.blinks.filter(t=>now-t<60000);this.events=this.events.filter(x=>now-x.t<120000);
+  const pattern=e.smile>.48?'smile-dominant':e.jawOpen>.48?'jaw-open':e.browRaise>.45?'brow-raised':e.browLower>.48?'brow-lowered':e.frown>.35?'lip-corners-lowered':e.pucker>.48?'lip-pursed':e.eyeWide>.5?'eyes-widened':e.blink>.7?'eyes-closed':'neutral-like';
+  if(pattern!==this.lastPattern){this.lastPattern=pattern;this.patternSince=now;this.events.push({type:'pattern-change',pattern,t:now})}
+  const L=MP.lm, gaze=this.estimateGaze(L), quality=this.quality(videoEl,s);
+  const out={signals:{...e},pattern,patternDurationMs:Math.max(0,now-this.patternSince),blinkRatePerMinute:this.blinks.length,
+   smileAsymmetry:asym,smileSymmetry:Math.max(0,1-asym),gaze,quality,
+   stability:this.history.length?Math.max(0,1-this.patternChanges()/Math.max(1,this.history.length-1)):0,
+   events:this.events.slice(-20)};
+  this.history.push({t:now,pattern});if(this.history.length>90)this.history.shift();this.latest=out;return out;
  }
+ patternChanges(){let n=0;for(let i=1;i<this.history.length;i++)if(this.history[i].pattern!==this.history[i-1].pattern)n++;return n}
  estimateGaze(L){
   if(!L||L.length<478)return 'unavailable';
   const eye=(iris,inner,outer)=>{const p=L[iris],a=L[inner],b=L[outer];if(!p||!a||!b)return .5;return (p.x-a.x)/Math.max(.001,b.x-a.x)};
   const x=(eye(468,33,133)+eye(473,362,263))/2;
   return x<.38?'left':x>.62?'right':'center-ish';
  }
- quality(v,s){
-  if(!s.found)return 'no face';if(s.conf<.35)return 'low confidence';
-  if(!v||v.readyState<2)return 'unknown';
-  const w=v.videoWidth||0,h=v.videoHeight||0;
-  if(w<320||h<240)return 'low resolution';
-  return s.conf>.72?'good':'moderate';
- }
+ quality(v,s){if(!s.found)return 'no face';if(s.conf<.35)return 'low confidence';if(!v||v.readyState<2)return 'unknown';
+  const w=v.videoWidth||0,h=v.videoHeight||0;if(w<320||h<240)return 'low resolution';
+  return s.conf>.72?'good':'moderate'}
 }
 const Intelligence=new TemporalIntelligence();
 const ModelAdapters=new Map();
@@ -350,8 +368,8 @@ const Think={
   evidence.push({title:hasFace?'Face region tracked':'No reliable face region',detail:hasFace?`Tracking confidence ${(s.conf*100).toFixed(0)}%; source: ${s.mode}.`:'The detector has not produced a reliable face measurement.'});
   if(s.pose)evidence.push({title:'Head pose available',detail:`Estimated yaw ${s.pose.yaw.toFixed(0)}°, pitch ${s.pose.pitch.toFixed(0)}°, roll ${s.pose.roll.toFixed(0)}°.`});
   if(s.bs){const top=Object.entries(s.bs).sort((a,b)=>b[1]-a[1]).slice(0,3);evidence.push({title:'Blendshape evidence',detail:top.map(([k,v])=>`${k} ${(v*100).toFixed(0)}%`).join(' · ')});}
-  if(intel){evidence.push({title:'Temporal pattern',detail:`${intel.pattern}; observed for ${(intel.patternDurationMs/1000).toFixed(1)}s; ${intel.blinkRatePerMinute} detected blinks in the trailing minute.`});evidence.push({title:'Measurement quality',detail:`${intel.quality}; technical quality score ${(intel.qualityScore*100).toFixed(0)}%; temporal stability ${(intel.stability*100).toFixed(0)}%.`});}
-  const signalConf=hasFace?Math.round(clamp(s.conf*(intel?(.72+.28*intel.qualityScore):.72),0,1)*100):0;
+  if(intel)evidence.push({title:'Temporal pattern',detail:`${intel.pattern}; observed for ${(intel.patternDurationMs/1000).toFixed(1)}s; ${intel.blinkRatePerMinute} detected blinks in the trailing minute.`});
+  const signalConf=hasFace?Math.round((s.conf*.62+(landmarks?.38:0))*100):0;
   const summary=!hasFace?'Waiting for a stable face measurement':intel?`Current visible pattern: ${intel.pattern.replaceAll('-',' ')}.`:landmarks?'Facial landmarks detected; temporal analysis is disabled.':'Tracking is active; landmark signals are not available.';
   const details=!hasFace?'No interpretation is generated until face tracking becomes stable.':landmarks?`The summary is supported by ${evidence.length} observable evidence groups. This is a signal description, not an inference about internal emotion or intent.`:'The fallback tracker estimates a face region and movement only. Enable MediaPipe for facial blendshape analysis.';
   return{summary,details,evidence,signalConf,landmarks,hasFace,intel};
@@ -521,7 +539,7 @@ function showExpr(s){
  for(const[i]of BARS)$('b_'+i).style.width=clamp(s.ev[i]||0,0,1)*100+'%'}
 
 /* Controls */
-const pageMeta={live:['Live workspace','Real-time facial landmarks, motion and visible expression signals.'],met:['Performance analytics','Engine telemetry and tracking quality measurements.'],thinking:['@Thinking module','Explainable synthesis of observable facial signal evidence.'],sim:['Simulation lab','Evaluate tracking against a generated reference path.'],set:['Configuration','Model runtime, viewport and connectivity preferences.'],log:['Activity log','Session events and exportable measurement records.']};
+const pageMeta={live:['Live workspace','Real-time facial landmarks, motion and visible expression signals.'],met:['Performance analytics','Engine telemetry and tracking quality measurements.'],thinking:['@Thinking module','Explainable synthesis of observable facial signal evidence.'],sim:['Simulation lab','Evaluate tracking against a generated reference path.'],studio:['Face geometry & appearance studio','Compare visible proportions, simulate image appearance and render avatars.'],set:['Configuration','Model runtime, viewport and connectivity preferences.'],log:['Activity log','Session events and exportable measurement records.']};
 function activateTab(name){document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!=='t-'+name);document.querySelectorAll('nav button[data-t]').forEach(b=>{const active=b.dataset.t===name;b.classList.toggle('on',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const stage=$('stage'),host=$(name==='sim'?'simStageHost':'liveStageHost');if(stage&&host&&stage.parentElement!==host)host.appendChild(stage);const m=pageMeta[name]||pageMeta.live;$('pageTitle').textContent=m[0];$('pageSubtitle').textContent=m[1];if(name==='sim'&&mode!=='sim'){$('stageStatus').textContent='SIMULATION READY';if(!mode){$('hint').innerHTML='<div class="hint-icon">⌁</div><b>Simulation is ready</b><span>Start the simulator to compare tracked position with its generated reference path.</span>';$('hint').hidden=false}}if(name==='live'){$('stageStatus').textContent=mode==='cam'?'CAMERA ACTIVE':mode==='sim'?'SIMULATOR ACTIVE':'NO INPUT';if(!mode){$('hint').innerHTML='<div class="hint-icon">◎</div><b>Camera is waiting</b><span>Start the camera to initialise facial tracking and live signal analysis.</span>';$('hint').hidden=false}}}
 document.querySelectorAll('nav button[data-t]').forEach(b=>b.onclick=()=>activateTab(b.dataset.t));
 $('headerSettings').onclick=()=>activateTab('set');$('viewThinking').onclick=()=>activateTab('thinking');$('quickSim').onclick=()=>{startSim();activateTab('sim')};
@@ -537,11 +555,39 @@ $('bFlip').onclick=()=>{S.facing=S.facing==='user'?'environment':'user';save();m
 $('bSnap').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dnyf-facer-snapshot.png';a.click()});
 $('bFull').onclick=()=>$('stage').requestFullscreen&&$('stage').requestFullscreen();
 $('spd').oninput=e=>{$('spdv').textContent=e.target.value+'×';resetStats()};
-$('bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({product:'DNYF Facer',version:'3.0.0',resolution:[W,H],capabilities:window.FaceAI.capabilities,frames:rec})],{type:'application/json'}));a.download='dnyf-facer-session.json';a.click()};
+$('bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({product:'DNYF Facer',version:'4.0.0',resolution:[W,H],capabilities:window.FaceAI.capabilities,frames:rec})],{type:'application/json'}));a.download='dnyf-facer-session.json';a.click()};
 $('bClr').onclick=()=>{rec.length=0;evs.length=0;$('evlog').textContent='No events yet.'};
 
+
+/* DNYF Facer V4.0: image geometry, appearance processing, avatar and compression */
+const V4={images:{A:null,B:null},profiles:{A:null,B:null},model:null,modelLoading:false};
+const v4$=id=>document.getElementById(id);
+function v4SetStatus(id,msg){v4$(id).textContent=msg}
+function v4LoadImage(file,slot){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith('image/'))return reject(new Error('Choose a valid image file.'));const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{V4.images[slot]={img:im,url:u,name:file.name};const el=v4$('v4Preview'+slot);el.src=u;el.hidden=slot==='A';if(slot==='A'){v4$('v4PreviewCanvasA').hidden=false;v4Filters()}else{el.hidden=false;v4$('v4PreviewCanvasB').hidden=true}v4SetStatus('v4Status'+slot,`${im.naturalWidth} × ${im.naturalHeight} · ${file.name}`);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('The selected image could not be decoded.'))};im.src=u})}
+async function v4LoadModel(){if(V4.model)return V4.model;if(V4.modelLoading)throw new Error('Landmark model is still loading.');V4.modelLoading=true;v4SetStatus('v4ModelStatus','Loading MediaPipe image landmark model…');try{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(V+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');let model;const opts={baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'GPU'},runningMode:'IMAGE',numFaces:1,outputFaceBlendshapes:false,outputFacialTransformationMatrixes:false};try{model=await m.FaceLandmarker.createFromOptions(fs,opts)}catch(e){opts.baseOptions.delegate='CPU';model=await m.FaceLandmarker.createFromOptions(fs,opts)}V4.model=model;v4SetStatus('v4ModelStatus','Image landmark model ready. Images are analyzed locally in this browser session.');return model}catch(e){v4SetStatus('v4ModelStatus','Model unavailable: '+e.message);throw e}finally{V4.modelLoading=false}}
+function v4Dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function v4Profile(L){const point=i=>L[i],dist=(a,b)=>v4Dist(point(a),point(b));const xs=L.map(p=>p.x),ys=L.map(p=>p.y),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);if(!w||!h)throw new Error('Face landmarks are incomplete.');const f={faceAspect:h/w,eyeSpan:dist(33,263)/w,eyeOpen:(dist(159,145)+dist(386,374))/(2*h),noseLength:dist(6,1)/h,mouthWidth:dist(61,291)/w,mouthOpen:dist(13,14)/h,jawWidth:dist(234,454)/w,lowerFace:dist(152,1)/h};return{features:f,landmarks:L,confidence:Math.min(1,L.length/400)}}
+function v4Stats(slot,p){const names={faceAspect:'Face height / width',eyeSpan:'Inter-eye span / width',eyeOpen:'Eye opening / height',noseLength:'Nose length / height',mouthWidth:'Mouth width / face',mouthOpen:'Mouth opening / height',jawWidth:'Jaw width / face',lowerFace:'Lower-face length / height'};v4$('v4Stats'+slot).innerHTML=Object.entries(p.features).map(([k,v])=>`<div class="v4-stat"><b>${v.toFixed(3)}</b><span>${names[k]}</span></div>`).join('')}
+async function v4Analyze(slot){if(!V4.images[slot])throw new Error(`Upload Image ${slot} first.`);const m=await v4LoadModel(),im=V4.images[slot].img,res=m.detect(im);if(!res.faceLandmarks||!res.faceLandmarks.length)throw new Error(`No face detected in Image ${slot}. Try a clear, front-facing image.`);const p=v4Profile(res.faceLandmarks[0]);V4.profiles[slot]=p;v4Stats(slot,p);v4SetStatus('v4Status'+slot,`Face landmarks detected · ${res.faceLandmarks[0].length} points · geometry profile ready.`);return p}
+function v4Compare(){const a=V4.profiles.A,b=V4.profiles.B;if(!a||!b)throw new Error('Analyze both images before comparison.');const weights={faceAspect:1.2,eyeSpan:1.3,eyeOpen:.7,noseLength:1,mouthWidth:1.1,mouthOpen:.5,jawWidth:1.2,lowerFace:.8};let total=0,weight=0,rows=[];for(const k in weights){const scale=Math.max(Math.abs(a.features[k]),Math.abs(b.features[k]),.08),d=Math.abs(a.features[k]-b.features[k])/scale;total+=Math.min(d,1)*weights[k];weight+=weights[k];rows.push({k,d})}const score=Math.round(100*(1-total/weight));v4$('v4MatchScore').textContent=`${score}% geometric similarity`;rows.sort((x,y)=>x.d-y.d);const labels={faceAspect:'overall face aspect ratio',eyeSpan:'inter-eye spacing',eyeOpen:'eye opening',noseLength:'nose length ratio',mouthWidth:'mouth width ratio',mouthOpen:'mouth opening',jawWidth:'jaw width ratio',lowerFace:'lower-face proportion'};v4$('v4MatchReasons').textContent='Closest matching measurements: '+rows.slice(0,3).map(x=>labels[x.k]).join(', ')+'. Largest differences: '+rows.slice(-2).reverse().map(x=>labels[x.k]).join(' and ')+'. Score is a simple weighted geometric-distance indicator, not a probability, identity match, or biometric verification.'}
+function v4Filters(){const val=id=>+v4$(id).value;const im=V4.images.A&&V4.images.A.img;const hue=val('v4Hue'),sat=val('v4Sat'),bright=val('v4Bright'),contrast=val('v4Contrast'),blur=val('v4Blur');v4$('v4HueVal').textContent=hue+'°';v4$('v4SatVal').textContent=sat+'%';v4$('v4BrightVal').textContent=bright+'%';v4$('v4ContrastVal').textContent=contrast+'%';v4$('v4BlurVal').textContent=blur+'px';v4$('v4SharpVal').textContent=val('v4Sharp');if(im){const c=v4CanvasProcessed(),out=v4$('v4PreviewCanvasA');out.width=c.width;out.height=c.height;out.getContext('2d').drawImage(c,0,0)}}
+function v4CanvasProcessed(){const im=V4.images.A&&V4.images.A.img;if(!im)throw new Error('Upload Image A first.');const c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));const g=c.getContext('2d');g.filter=`hue-rotate(${v4$('v4Hue').value}deg) saturate(${v4$('v4Sat').value}%) brightness(${v4$('v4Bright').value}%) contrast(${v4$('v4Contrast').value}%) blur(${v4$('v4Blur').value}px)`;g.drawImage(im,0,0,c.width,c.height);g.filter='none';const amount=+v4$('v4Sharp').value/100;if(amount>0){const id=g.getImageData(0,0,c.width,c.height),src=id.data,dst=new Uint8ClampedArray(src),w=c.width,h=c.height,k=amount*.65;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;for(let ch=0;ch<3;ch++){const center=src[i+ch],neighbors=src[i-4+ch]+src[i+4+ch]+src[i-w*4+ch]+src[i+w*4+ch];dst[i+ch]=Math.max(0,Math.min(255,center*(1+4*k)-neighbors*k))}}id.data.set(dst);g.putImageData(id,0,0)}return c}
+function v4Download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function v4Avatar(){const p=V4.profiles.A,ctx=v4$('v4Avatar').getContext('2d'),c=v4$('v4Avatar');ctx.clearRect(0,0,480,480);ctx.fillStyle='#0b1422';ctx.fillRect(0,0,480,480);const f=p?p.features:{faceAspect:1.3,eyeSpan:.42,eyeOpen:.045,noseLength:.2,mouthWidth:.38,jawWidth:.72,lowerFace:.45};const hue=+v4$('v4Hue').value,skin=`hsl(${25+hue*.08} 48% 66%)`,faceW=Math.max(190,Math.min(260,240*f.jawWidth/.72)),faceH=Math.max(250,Math.min(320,285*f.faceAspect/1.3)),cx=240,cy=235,top=cy-faceH/2;ctx.fillStyle=skin;ctx.beginPath();ctx.moveTo(cx-faceW*.43,top+25);ctx.quadraticCurveTo(cx-faceW*.55,top+faceH*.55,cx,top+faceH);ctx.quadraticCurveTo(cx+faceW*.55,top+faceH*.55,cx+faceW*.43,top+25);ctx.quadraticCurveTo(cx,top-25,cx-faceW*.43,top+25);ctx.fill();const eyeGap=faceW*Math.max(.25,Math.min(.55,f.eyeSpan)),eyeY=top+faceH*.42,eyeW=22,eyeH=Math.max(4,Math.min(12,7+f.eyeOpen*40));ctx.fillStyle='#f5eee5';for(const sign of [-1,1]){const x=cx+sign*eyeGap/2;ctx.beginPath();ctx.ellipse(x,eyeY,eyeW,eyeH,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#26374b';ctx.beginPath();ctx.arc(x,eyeY,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5eee5'}ctx.strokeStyle='#704c42';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx,eyeY+12);ctx.lineTo(cx-5,eyeY+faceH*.18);ctx.lineTo(cx+5,eyeY+faceH*.19);ctx.stroke();const mouthY=top+faceH*.76,mw=Math.max(35,Math.min(75,faceW*f.mouthWidth*.45));ctx.strokeStyle='#713f45';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx-mw/2,mouthY);ctx.quadraticCurveTo(cx,mouthY+8+f.mouthOpen*100,cx+mw/2,mouthY);ctx.stroke();ctx.fillStyle='#9ccde0';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('DNYF FACER · SYNTHETIC AVATAR',240,445);v4$('v4AvatarReasons').textContent=p?`Avatar proportions were adjusted using face aspect (${f.faceAspect.toFixed(2)}), jaw-width ratio (${f.jawWidth.toFixed(2)}), inter-eye span (${f.eyeSpan.toFixed(2)}) and mouth-width ratio (${f.mouthWidth.toFixed(2)}). Generic vector template; not an exact likeness.`:'Default template shown. Analyze Image A to adapt geometry.'}
+function v4ExportAvatar(){v4$('v4Avatar').toBlob(b=>b&&v4Download(b,'dnyf-facer-v4-avatar.png'))}
+['v4ImageA','v4ImageB'].forEach((id,i)=>v4$(id).addEventListener('change',async e=>{const slot=i?'B':'A';try{await v4LoadImage(e.target.files[0],slot);if(slot==='A')v4Avatar()}catch(err){v4SetStatus('v4Status'+slot,err.message)}}));
+v4$('v4Analyze').onclick=async()=>{try{await v4Analyze('A');v4Avatar();if(V4.images.B)await v4Analyze('B')}catch(e){v4SetStatus('v4ModelStatus',e.message)}};
+v4$('v4Compare').onclick=()=>{try{v4Compare()}catch(e){v4SetStatus('v4ModelStatus',e.message)}};
+['v4Hue','v4Sat','v4Bright','v4Contrast','v4Blur','v4Sharp'].forEach(id=>v4$(id).addEventListener('input',()=>{v4Filters();v4Avatar()}));
+v4$('v4ResetFilters').onclick=()=>{for(const[id,v]of [['v4Hue',0],['v4Sat',100],['v4Bright',100],['v4Contrast',100],['v4Blur',0],['v4Sharp',0]])v4$(id).value=v;v4Filters();v4Avatar()};
+v4$('v4ExportImage').onclick=()=>{try{v4CanvasProcessed().toBlob(b=>b&&v4Download(b,'dnyf-facer-v4-appearance.png'),'image/png')}catch(e){v4SetStatus('v4ModelStatus',e.message)}};
+v4$('v4RenderAvatar').onclick=v4Avatar;v4$('v4ExportAvatar').onclick=v4ExportAvatar;
+['v4Width','v4Quality'].forEach(id=>v4$(id).addEventListener('input',()=>{v4$('v4WidthVal').textContent=v4$('v4Width').value+' px';v4$('v4QualityVal').textContent=v4$('v4Quality').value+'%'}));
+v4$('v4Compress').onclick=()=>{try{const im=V4.images.A&&V4.images.A.img;if(!im)throw new Error('Upload Image A first.');const w=+v4$('v4Width').value,h=Math.round(w*im.naturalHeight/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);const type=v4$('v4Format').value,q=+v4$('v4Quality').value/100;c.toBlob(b=>{if(!b){v4SetStatus('v4CompressInfo','This browser could not encode the selected format.');return}v4SetStatus('v4CompressInfo',`${w} × ${h} · ${(b.size/1024).toFixed(1)} KB · ${type} · quality ${Math.round(q*100)}%.`);v4Download(b,'dnyf-facer-v4-compressed.'+(type==='image/jpeg'?'jpg':type==='image/webp'?'webp':'png'))},type,q)}catch(e){v4SetStatus('v4CompressInfo',e.message)}};
+v4Avatar();
+
 /* Public API */
-window.FaceAI={version:'3.0.0',start:startCam,simulate:startSim,stop,on:fn=>addEventListener('faceai',e=>fn(e.detail)),get records(){return rec},get intelligence(){return Intelligence.latest},get capabilities(){return ['MediaPipe face landmarks','52 blendshape coefficients','facial action-signal estimation','temporal blink and pattern events','head-pose estimation','approximate iris gaze','adaptive fallback tracking','Kalman and optical-flow fusion','explainable @Thinking signal synthesis','model adapter interface','session export']},thinking:Think,registerModel,getModels:()=>Array.from(ModelAdapters.keys()),runModelAdapters};
+window.FaceAI={version:'4.0.0',start:startCam,simulate:startSim,stop,on:fn=>addEventListener('faceai',e=>fn(e.detail)),get records(){return rec},get intelligence(){return Intelligence.latest},get capabilities(){return ['MediaPipe face landmarks','52 blendshape coefficients','facial action-signal estimation','temporal blink and pattern events','head-pose estimation','approximate iris gaze','adaptive fallback tracking','Kalman and optical-flow fusion','explainable @Thinking signal synthesis','image landmark geometry profiles','weighted facial proportion comparison (non-identifying)','appearance filter simulation','geometry-guided synthetic avatar','image compression and export','model adapter interface','session export']},thinking:Think,registerModel,getModels:()=>Array.from(ModelAdapters.keys()),runModelAdapters};
 layout(640,480);sync();if(S.mp)MP.load();if(S.send&&S.url)Link.connect();requestAnimationFrame(loop);
 
 </script></body></html>
