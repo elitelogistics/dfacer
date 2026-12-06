@@ -275,40 +275,67 @@ const Sen={rot:0,acc:0,moving:false,on:false,
    These are measurements of visible movement, not claims about a person's internal emotional state. */
 class TemporalIntelligence{
  constructor(){this.reset()}
- reset(){this.ema={};this.history=[];this.blinks=[];this.lastBlink=0;this.lastPattern='';this.patternSince=0;this.events=[];this.latest=null}
+ reset(){
+  this.ema={};this.history=[];this.blinks=[];this.lastBlink=0;
+  this.lastPattern='';this.candidatePattern='';this.candidateSince=0;
+  this.patternSince=0;this.events=[];this.latest=null;this.lastUpdate=0;
+  this.lastBlinkEvent=0;
+ }
  update(s,videoEl){
-  const now=s.t, b=s.bs||{}, g=n=>b[n]||0, avg=(a,c)=>(g(a)+g(c))/2;
-  const signals={smile:avg('mouthSmileLeft','mouthSmileRight'),jawOpen:g('jawOpen'),
+  const now=Number.isFinite(s.t)?s.t:performance.now(),b=s.bs||{};
+  const g=n=>clamp(Number.isFinite(+b[n])?+b[n]:0,0,1);
+  const avg=(a,c)=>(g(a)+g(c))/2;
+  const raw={
+   smile:avg('mouthSmileLeft','mouthSmileRight'),jawOpen:g('jawOpen'),
    browRaise:(g('browInnerUp')+avg('browOuterUpLeft','browOuterUpRight'))/2,
    browLower:avg('browDownLeft','browDownRight'),frown:avg('mouthFrownLeft','mouthFrownRight'),
    blink:avg('eyeBlinkLeft','eyeBlinkRight'),eyeWide:avg('eyeWideLeft','eyeWideRight'),
    squint:avg('eyeSquintLeft','eyeSquintRight'),pucker:g('mouthPucker'),
    smileLeft:g('mouthSmileLeft'),smileRight:g('mouthSmileRight'),
-   blinkLeft:g('eyeBlinkLeft'),blinkRight:g('eyeBlinkRight')};
-  for(const [k,v] of Object.entries(signals))this.ema[k]=(this.ema[k]??v)*.68+v*.32;
-  const e=this.ema, asym=Math.abs(e.smileLeft-e.smileRight),blinkEdge=e.blink>.68&&this.lastBlink<.45;
-  if(blinkEdge){this.blinks.push(now);this.events.push({type:'blink',t:now});}
+   blinkLeft:g('eyeBlinkLeft'),blinkRight:g('eyeBlinkRight')
+  };
+  const dt=this.lastUpdate?clamp(now-this.lastUpdate,1,1000):33;
+  const alpha=1-Math.exp(-dt/180);
+  for(const [k,v] of Object.entries(raw))this.ema[k]=(this.ema[k]??v)+(v-(this.ema[k]??v))*alpha;
+  this.lastUpdate=now;
+  const e=this.ema,asym=Math.abs(e.smileLeft-e.smileRight);
+  const blinkEdge=e.blink>.72&&this.lastBlink<.48&&now-this.lastBlinkEvent>180;
+  if(blinkEdge){this.blinks.push(now);this.lastBlinkEvent=now;this.events.push({type:'blink',t:now,detail:'Bilateral eye-closure signal crossed the event threshold.'})}
   this.lastBlink=e.blink;
-  this.blinks=this.blinks.filter(t=>now-t<60000);this.events=this.events.filter(x=>now-x.t<120000);
-  const pattern=e.smile>.48?'smile-dominant':e.jawOpen>.48?'jaw-open':e.browRaise>.45?'brow-raised':e.browLower>.48?'brow-lowered':e.frown>.35?'lip-corners-lowered':e.pucker>.48?'lip-pursed':e.eyeWide>.5?'eyes-widened':e.blink>.7?'eyes-closed':'neutral-like';
-  if(pattern!==this.lastPattern){this.lastPattern=pattern;this.patternSince=now;this.events.push({type:'pattern-change',pattern,t:now})}
-  const L=MP.lm, gaze=this.estimateGaze(L), quality=this.quality(videoEl,s);
-  const out={signals:{...e},pattern,patternDurationMs:Math.max(0,now-this.patternSince),blinkRatePerMinute:this.blinks.length,
-   smileAsymmetry:asym,smileSymmetry:Math.max(0,1-asym),gaze,quality,
-   stability:this.history.length?Math.max(0,1-this.patternChanges()/Math.max(1,this.history.length-1)):0,
-   events:this.events.slice(-20)};
-  this.history.push({t:now,pattern});if(this.history.length>90)this.history.shift();this.latest=out;return out;
+  this.blinks=this.blinks.filter(t=>now-t<60000);
+  this.events=this.events.filter(x=>now-x.t<120000);
+  const candidate=e.smile>.52?'smile-dominant':e.jawOpen>.52?'jaw-open':e.browRaise>.48?'brow-raised':e.browLower>.52?'brow-lowered':e.frown>.38?'lip-corners-lowered':e.pucker>.52?'lip-pursed':e.eyeWide>.55?'eyes-widened':e.blink>.74?'eyes-closed':'neutral-like';
+  if(candidate!==this.candidatePattern){this.candidatePattern=candidate;this.candidateSince=now}
+  if(candidate!==this.lastPattern&&now-this.candidateSince>=180){
+   const previous=this.lastPattern;this.lastPattern=candidate;this.patternSince=now;
+   this.events.push({type:'pattern-change',from:previous||null,pattern:candidate,t:now,detail:'Smoothed visible-signal pattern remained above its transition threshold.'});
+  }
+  const L=(s.mode==='landmarks'&&MP.ready)?MP.lm:null;
+  const gaze=this.estimateGaze(L),quality=this.quality(videoEl,s);
+  const resolutionScore=videoEl&&videoEl.videoWidth>=640&&videoEl.videoHeight>=360?1:videoEl&&videoEl.videoWidth>=320&&videoEl.videoHeight>=240?.78:.5;
+  const qualityScore=!s.found?0:clamp((s.conf*.72+resolutionScore*.18+(L?.1:0)),0,1);
+  const recent=this.history.slice(-89),changes=recent.reduce((n,x,i)=>n+(i>0&&x.pattern!==recent[i-1].pattern?1:0),0);
+  const stability=recent.length>1?clamp(1-changes/(recent.length-1),0,1):0;
+  const out={signals:{...e},rawSignals:raw,pattern:this.lastPattern||candidate,
+   patternDurationMs:Math.max(0,now-this.patternSince),blinkRatePerMinute:this.blinks.length,
+   smileAsymmetry:asym,smileSymmetry:Math.max(0,1-asym),gaze,quality,qualityScore,
+   stability,events:this.events.slice(-20),sampleIntervalMs:dt};
+  this.history.push({t:now,pattern:out.pattern});if(this.history.length>90)this.history.shift();
+  this.latest=out;return out;
  }
- patternChanges(){let n=0;for(let i=1;i<this.history.length;i++)if(this.history[i].pattern!==this.history[i-1].pattern)n++;return n}
  estimateGaze(L){
   if(!L||L.length<478)return 'unavailable';
   const eye=(iris,inner,outer)=>{const p=L[iris],a=L[inner],b=L[outer];if(!p||!a||!b)return .5;return (p.x-a.x)/Math.max(.001,b.x-a.x)};
   const x=(eye(468,33,133)+eye(473,362,263))/2;
   return x<.38?'left':x>.62?'right':'center-ish';
  }
- quality(v,s){if(!s.found)return 'no face';if(s.conf<.35)return 'low confidence';if(!v||v.readyState<2)return 'unknown';
-  const w=v.videoWidth||0,h=v.videoHeight||0;if(w<320||h<240)return 'low resolution';
-  return s.conf>.72?'good':'moderate'}
+ quality(v,s){
+  if(!s.found)return 'no face';if(s.conf<.35)return 'low confidence';
+  if(!v||v.readyState<2)return 'unknown';
+  const w=v.videoWidth||0,h=v.videoHeight||0;
+  if(w<320||h<240)return 'low resolution';
+  return s.conf>.72?'good':'moderate';
+ }
 }
 const Intelligence=new TemporalIntelligence();
 const ModelAdapters=new Map();
@@ -323,8 +350,8 @@ const Think={
   evidence.push({title:hasFace?'Face region tracked':'No reliable face region',detail:hasFace?`Tracking confidence ${(s.conf*100).toFixed(0)}%; source: ${s.mode}.`:'The detector has not produced a reliable face measurement.'});
   if(s.pose)evidence.push({title:'Head pose available',detail:`Estimated yaw ${s.pose.yaw.toFixed(0)}°, pitch ${s.pose.pitch.toFixed(0)}°, roll ${s.pose.roll.toFixed(0)}°.`});
   if(s.bs){const top=Object.entries(s.bs).sort((a,b)=>b[1]-a[1]).slice(0,3);evidence.push({title:'Blendshape evidence',detail:top.map(([k,v])=>`${k} ${(v*100).toFixed(0)}%`).join(' · ')});}
-  if(intel)evidence.push({title:'Temporal pattern',detail:`${intel.pattern}; observed for ${(intel.patternDurationMs/1000).toFixed(1)}s; ${intel.blinkRatePerMinute} detected blinks in the trailing minute.`});
-  const signalConf=hasFace?Math.round((s.conf*.62+(landmarks?.38:0))*100):0;
+  if(intel){evidence.push({title:'Temporal pattern',detail:`${intel.pattern}; observed for ${(intel.patternDurationMs/1000).toFixed(1)}s; ${intel.blinkRatePerMinute} detected blinks in the trailing minute.`});evidence.push({title:'Measurement quality',detail:`${intel.quality}; technical quality score ${(intel.qualityScore*100).toFixed(0)}%; temporal stability ${(intel.stability*100).toFixed(0)}%.`});}
+  const signalConf=hasFace?Math.round(clamp(s.conf*(intel?(.72+.28*intel.qualityScore):.72),0,1)*100):0;
   const summary=!hasFace?'Waiting for a stable face measurement':intel?`Current visible pattern: ${intel.pattern.replaceAll('-',' ')}.`:landmarks?'Facial landmarks detected; temporal analysis is disabled.':'Tracking is active; landmark signals are not available.';
   const details=!hasFace?'No interpretation is generated until face tracking becomes stable.':landmarks?`The summary is supported by ${evidence.length} observable evidence groups. This is a signal description, not an inference about internal emotion or intent.`:'The fallback tracker estimates a face region and movement only. Enable MediaPipe for facial blendshape analysis.';
   return{summary,details,evidence,signalConf,landmarks,hasFace,intel};
