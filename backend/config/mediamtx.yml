@@ -1,0 +1,41 @@
+logLevel: info
+logDestinations: [stdout]
+
+# Local development listeners.
+rtsp: true
+rtspAddress: :8554
+
+rtmp: true
+rtmpAddress: :1935
+
+hls: true
+hlsAddress: :8888
+hlsAllowOrigins: ['*']
+
+webrtc: true
+webrtcAddress: :8889
+webrtcAllowOrigins: ['*']
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: true
+
+srt: true
+srtAddress: :8890
+
+# The Express backend makes every publish/read authorization decision.
+authMethod: http
+authHTTPAddress: http://127.0.0.1:3000/api/v1/media/auth
+authHTTPExclude: []
+
+# Do not expose MediaMTX's management API or metrics.
+api: false
+metrics: false
+pprof: false
+
+# No video recordings on the Android development device.
+pathDefaults:
+  source: publisher
+  record: false
+
+paths:
+  all:
