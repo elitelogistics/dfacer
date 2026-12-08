@@ -31,6 +31,45 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
 .v4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.v4-preview{width:100%;max-height:360px;object-fit:contain;background:#050a12;border:1px solid var(--line);border-radius:13px;display:block;min-height:140px}.v4-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v4-control{padding:10px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(5,12,22,.3)}.v4-control label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.v4-control input{width:100%;accent-color:var(--cyan)}.v4-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.v4-stat{padding:10px;border:1px solid var(--line-soft);border-radius:11px}.v4-stat b{display:block;font-size:16px}.v4-stat span{font-size:10px;color:var(--muted)}.v4-note{font-size:11px;color:var(--muted);line-height:1.55}.v4-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.v4-file{display:block;width:100%;padding:10px;border:1px dashed #435a76;border-radius:11px;color:var(--muted);font-size:11px}.v4-avatar{width:100%;max-height:300px;background:#080e18;border:1px solid var(--line);border-radius:13px;display:block}.v4-match{font-size:28px;font-weight:850;letter-spacing:-.04em;color:var(--cyan)}
 @media(max-width:900px){.v4-grid{grid-template-columns:1fr}}@media(max-width:600px){.v4-controls{grid-template-columns:1fr}.v4-preview{max-height:280px}}
 
+
+html[data-theme=light]{color-scheme:light;--bg:#f2f5fa;--panel:#fff;--panel-2:#f4f7fc;--panel-3:#e8eef8;--line:#d3ddec;--line-soft:#e2e9f4;--fg:#0f1b2d;--muted:#52627a;--muted-2:#7486a0;--shadow:0 12px 34px rgba(30,50,90,.10)}
+html[data-theme=light] body{background:radial-gradient(ellipse at 12% -10%,rgba(49,184,219,.12),transparent 34%),var(--bg)}
+html[data-theme=light] .sidebar{background:rgba(255,255,255,.86)}
+html[data-theme=amoled]{--bg:#000;--panel:#08090b;--panel-2:#0e1013;--panel-3:#14171c;--line:#1f242c;--line-soft:#14181e}
+html[data-theme=amoled] body,html[data-theme=amoled] .sidebar,html[data-theme=contrast] body,html[data-theme=contrast] .sidebar{background:#000}
+html[data-theme=contrast]{--bg:#000;--panel:#000;--panel-2:#0b0b0b;--panel-3:#161616;--line:#fff;--line-soft:#9a9a9a;--fg:#fff;--muted:#e6e6e6;--muted-2:#cfcfcf}
+html[data-density=compact]{--radius:12px}html[data-density=compact] body{font-size:13px}html[data-density=compact] .panel{padding:12px}html[data-density=compact] .workspace{padding-top:16px}
+html[data-layout=focus] .live-side,html[data-layout=focus] .quick-metrics{display:none}html[data-layout=focus] .live-layout{display:block}
+html[data-rail] .app{grid-template-columns:72px minmax(0,1fr)}html[data-rail] .sidebar{padding:20px 10px}html[data-rail] .sidebar nav button{font-size:0;justify-content:center;padding:12px 0}html[data-rail] .nav-icon{font-size:18px;width:auto}html[data-rail] :is(.brand-name,.brand-sub,.nav-label,.nav-count,.side-bottom){display:none}html[data-rail] .brand{padding:0 0 18px;justify-content:center}
+html[data-motion=off] *,html[data-motion=off] *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#stage{position:relative}
+#stage.loading::after{content:"Loading face model…";position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(110deg,rgba(255,255,255,.02) 30%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.02) 70%);background-size:200% 100%;animation:shimmer 1.2s linear infinite;color:var(--fg);font-weight:700;pointer-events:none}
+@keyframes shimmer{to{background-position:-200% 0}}
+.wide-card{grid-column:1/-1}
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.preset{text-align:left;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);transition:.18s}.preset:hover{border-color:var(--cyan);transform:translateY(-2px)}.preset b{display:block;font-size:13px}.preset span{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+.swatches{display:flex;gap:10px;margin:8px 0}.swatch{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0}.swatch.on{border-color:var(--fg);box-shadow:0 0 0 3px var(--panel)}
+#cmdk{position:fixed;inset:0;z-index:100;display:grid;align-items:start;justify-items:center;padding-top:12vh;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.cmd-box{width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+#cmdIn{width:100%;padding:16px 18px;background:transparent;border:0;border-bottom:1px solid var(--line-soft);color:var(--fg);font-size:15px;outline:0}
+#cmdList{max-height:320px;overflow:auto;padding:6px}
+.cmd-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--muted)}.cmd-item.on,.cmd-item:hover{background:var(--panel-3);color:var(--fg)}
+kbd{font:11px ui-monospace,monospace;padding:2px 7px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+.cmd-foot{padding:8px 14px;font-size:11px;color:var(--muted-2);border-top:1px solid var(--line-soft)}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+#toasts{position:fixed;right:16px;bottom:84px;z-index:90;display:flex;flex-direction:column;gap:8px;max-width:min(360px,86vw)}
+.toast{padding:11px 14px;border-radius:12px;background:var(--panel-3);border:1px solid var(--line);box-shadow:var(--shadow);animation:tin .25s ease}.toast.out{opacity:0;transform:translateY(8px);transition:.3s}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+
+html[data-theme=light] .panel,html[data-theme=light] .panel.flat,html[data-theme=light] .metric{background:var(--panel);box-shadow:var(--shadow)}
+html[data-theme=light] .signal,html[data-theme=light] .c,html[data-theme=light] .flow-step,html[data-theme=light] .v4-control,html[data-theme=light] canvas.sp{background:var(--panel-2)}
+html[data-theme=light] .field input:not([type=range]),html[data-theme=light] .field select,html[data-theme=light] .chk input,html[data-theme=light] .bar i,html[data-theme=light] .logbox,html[data-theme=light] .v4-avatar{background:var(--panel-3);color:var(--fg)}
+html[data-theme=light] .mobile-nav{background:rgba(255,255,255,.95)}
+html[data-theme=light] .think-hero{background:linear-gradient(125deg,#eef0ff,#f4f8ff)}
+html[data-theme=light] #stage,html[data-theme=light] .v4-preview{background:#0b1220}
+html[data-theme=amoled] .panel,html[data-theme=amoled] .panel.flat,html[data-theme=amoled] .metric,html[data-theme=contrast] .panel,html[data-theme=contrast] .panel.flat,html[data-theme=contrast] .metric{background:var(--panel)}
+html[data-theme=contrast] .field input:not([type=range]),html[data-theme=contrast] .field select{border:1px solid #fff}
 </style>
 </head>
 <body>
@@ -55,7 +94,7 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
  <main class="workspace">
   <header class="topbar">
    <div class="topbar-title"><div class="brand-mobile"><div class="brand-mark">D</div></div><div><div class="eyebrow">DNYFTECH / FACIAL INTELLIGENCE</div><h1 id="pageTitle">Live workspace</h1><div class="subhead" id="pageSubtitle">Real-time facial landmarks, motion and visible expression signals.</div></div></div>
-   <div class="top-actions"><span class="pill" id="pill" data-s="idle">idle</span><span class="status-pill" id="link" data-s="offline">Backend offline</span><button class="btn small" id="headerSettings" type="button">⚙ Settings</button></div>
+   <div class="top-actions"><span class="pill" id="pill" data-s="idle">idle</span><span class="status-pill" id="link" data-s="offline">Backend offline</span><button class="btn small" id="cmdBtn" type="button" title="Command palette (Ctrl+K)">⌘K</button><button class="btn small" id="headerSettings" type="button">⚙ Settings</button></div>
   </header>
   <div id="banner" hidden role="status" aria-live="polite"></div>
 
@@ -175,6 +214,15 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
   <section class="tab" id="t-set" hidden>
    <div class="section-head"><div><h2>Configuration</h2><p>Manage model runtime, tracking behaviour, overlays and data transmission.</p></div><span class="panel-kicker">LOCAL PREFERENCES</span></div>
    <div class="settings-layout">
+    <div class="panel settings-card wide-card"><div class="panel-kicker">Templates</div><h3 style="margin-top:5px">Quick presets</h3><p>Apply a complete configuration in one tap.</p><div class="preset-grid" id="presetGrid"></div></div>
+    <div class="panel settings-card"><div class="panel-kicker">Appearance</div><h3 style="margin-top:5px">Theme, layout and density</h3><p>Personalise how the workspace looks. Press Ctrl+K for the command palette.</p>
+     <label class="field"><span>Theme</span><select data-k="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="amoled">AMOLED black</option><option value="contrast">High contrast</option></select></label>
+     <label class="field"><span>Live layout<small>Focus hides the side panels.</small></span><select data-k="layout"><option value="standard">Standard</option><option value="focus">Focus (video only)</option></select></label>
+     <label class="field"><span>Density</span><select data-k="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+     <div class="field"><span>Accent colour</span><div class="swatches" id="swatches"></div></div>
+     <label class="chk">Icons-only sidebar<input type="checkbox" data-k="rail"></label>
+     <label class="chk">Interface animations<input type="checkbox" data-k="motion"></label>
+    </div>
     <div class="panel settings-card"><div class="panel-kicker">Connectivity</div><h3 style="margin-top:5px">Backend connection</h3><p>Optional WebSocket endpoint for selected tracking telemetry.</p>
      <label class="field"><span>WebSocket address<small>Use wss:// on HTTPS hosting.</small></span><input id="url" placeholder="wss://api.example.com/facer/ws" inputmode="url" autocomplete="url"></label>
      <label class="chk">Transmit tracking telemetry<input type="checkbox" data-k="send"></label><p class="note">Only the selected JSON signal payload is sent, at approximately 20 updates per second. Raw camera frames are not transmitted by this client.</p>
@@ -239,6 +287,8 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
  </main>
 </div>
 <nav class="mobile-nav" aria-label="Mobile navigation"><button data-t="live" class="on" aria-current="page"><span class="nav-icon">◉</span>Live</button><button data-t="met"><span class="nav-icon">▥</span>Stats</button><button data-t="thinking"><span class="nav-icon">✧</span>Think</button><button data-t="sim"><span class="nav-icon">⌁</span>Sim</button><button data-t="studio"><span class="nav-icon">◈</span>Studio</button><button data-t="set"><span class="nav-icon">⚙</span>Setup</button><button data-t="log"><span class="nav-icon">≋</span>Log</button></nav>
+<div id="cmdk" hidden role="dialog" aria-modal="true" aria-label="Command palette"><div class="cmd-box"><input id="cmdIn" placeholder="Type a command…" autocomplete="off" aria-label="Search commands"><div id="cmdList" role="listbox"></div><div class="cmd-foot">↑ ↓ move · Enter run · Esc close · press ? anywhere to open</div></div></div>
+<div id="toasts" aria-live="polite"></div>
 <script>
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const log=m=>note(m);
@@ -330,14 +380,14 @@ class Engine{
 /* Optional landmark upgrade: MediaPipe Face Landmarker, loaded at runtime (needs internet once) */
 const MP={ready:false,loading:false,lm:null,lastDetectAt:0,lastResult:null,
  async load(){
-  if(this.ready)return;if(this.loading){while(this.loading)await new Promise(r=>setTimeout(r,80));if(!this.ready)throw new Error('Live landmark model failed to load.');return}this.loading=true;log('Loading landmark model (needs internet)…');
+  if(this.ready)return;if(this.loading){while(this.loading)await new Promise(r=>setTimeout(r,80));if(!this.ready)throw new Error('Live landmark model failed to load.');return}this.loading=true;$('stage').classList.add('loading');log('Loading landmark model (needs internet)…');
   try{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(V+'/vision_bundle.mjs'),
    fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
    this.mod=m;const mk=d=>m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
    try{this.m=await mk('GPU')}catch(e){this.m=await mk('CPU')}
    this.ready=true;log('Landmark model ready.')
   }catch(e){log('Landmarks unavailable ('+e.message+'). The built-in tracker keeps running.')}
-  this.loading=false},
+  this.loading=false;$('stage').classList.remove('loading')},
  measure(video,t,W,H){
   if(!this.ready)return null;
   if(this.lastDetectAt&&t-this.lastDetectAt<Perf.interval())return this.lastResult;
@@ -479,13 +529,13 @@ class Sim{
   this.truth=this.pos(this.p)}}
 
 /* ---------- Application ---------- */
-let S={ov:{box:1,trail:1,vel:1,mesh:1,cont:1},mirror:1,res:160,rv:4,url:'',send:0,facing:'user',mp:1,sen:0,avatar:0,intel:1,plugins:0,profile:'auto',smooth:5,camW:640,camFps:60,calib:1,hud:0,swapSoft:1};
+let S={ov:{box:1,trail:1,vel:1,mesh:1,cont:1},mirror:1,res:160,rv:4,url:'',send:0,facing:'user',mp:1,sen:0,avatar:0,intel:1,plugins:0,profile:'auto',smooth:5,camW:640,camFps:60,calib:1,hud:0,swapSoft:1,theme:'dark',accent:'cyan',density:'comfortable',layout:'standard',rail:0,motion:1};
 try{const s=JSON.parse(localStorage.getItem('faceai-settings2')||'{}');S={...S,...s,ov:{...S.ov,...(s.ov||{})}}}catch(e){}
 S.sen=0;
 const save=()=>{try{localStorage.setItem('faceai-settings2',JSON.stringify(S))}catch(e){}};
 const evs=[];
 function ev(m){evs.unshift(new Date().toLocaleTimeString()+'  '+m);if(evs.length>80)evs.pop();$('evlog').textContent=evs.join('\n')}
-function note(m,bad){const b=$('banner');b.hidden=!m;b.textContent=m||'';b.className=bad?'bad':'';
+function note(m,bad){const b=$('banner');if(m&&!bad){ev(m.split('\n')[0]);toast(m);b.hidden=true;return}b.hidden=!m;b.textContent=m||'';b.className=bad?'bad':'';
  if(m){ev(m.split('\n')[0]);clearTimeout(note.t);if(!bad)note.t=setTimeout(()=>b.hidden=true,6000)}}
 
 const cv=$('cv'),cx=cv.getContext('2d'),video=document.createElement('video');video.playsInline=true;video.muted=true;
@@ -869,7 +919,7 @@ const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o),put=(o,p,v)=>{const a=p.s
 document.querySelectorAll('[data-k]').forEach(el=>{
  const k=el.dataset.k,v=get(S,k);if(el.type==='checkbox')el.checked=!!v;else if(v!=null)el.value=v;
  el.onchange=()=>{const val=el.type==='checkbox'?el.checked:(isNaN(+el.value)?el.value:+el.value);put(S,k,val);save();
-  if(k==='mp'&&val)MP.load();if(k==='sen'&&val)Sen.start();if(k==='res'||k==='rv')relayout();if((k==='camW'||k==='camFps')&&mode==='cam')startCam();if(k==='mirror')sync();if(k==='send'&&val)Link.connect()}});
+  if(k==='mp'&&val)MP.load();if(k==='sen'&&val)Sen.start();if(k==='res'||k==='rv')relayout();if((k==='camW'||k==='camFps')&&mode==='cam')startCam();if(k==='mirror')sync();if(APPK.includes(k))applyAppearance();if(k==='send'&&val)Link.connect()}});
 $('url').value=S.url;$('url').onchange=()=>{S.url=$('url').value.trim();save();Link.connect()};
 $('bCam').onclick=()=>mode==='cam'?(stop(),sync()):startCam();
 $('bSim').onclick=()=>mode==='sim'?(stop(),sync()):startSim();
@@ -974,6 +1024,52 @@ v4$('v4Compress').onclick=()=>{try{const im=V4.images.A&&V4.images.A.img;if(!im)
 v4Avatar();
 
 /* Public API */
+/* V4.1 interface layer: themes, accents, density, layouts, presets, toasts and command palette */
+const APPK=['theme','accent','density','layout','rail','motion'];
+const ACC={cyan:['#71ddf4','#31b8db'],violet:['#a78bfa','#7c5cf0'],lime:['#a3e6a0','#5fcf6a'],amber:['#f4bf73','#e8962a'],rose:['#ff8fab','#f0567c']};
+function applyAppearance(){const r=document.documentElement,a=ACC[S.accent]||ACC.cyan;
+ r.dataset.theme=S.theme;r.dataset.density=S.density;r.dataset.layout=S.layout;r.dataset.motion=S.motion?'on':'off';
+ S.rail?r.setAttribute('data-rail',''):r.removeAttribute('data-rail');
+ r.style.setProperty('--cyan',a[0]);r.style.setProperty('--cyan-2',a[1]);
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=S.theme==='light'?'#f2f5fa':'#070b12';
+ document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('on',b.dataset.acc===S.accent))}
+$('swatches').innerHTML=Object.entries(ACC).map(([k,v])=>`<button type="button" class="swatch" data-acc="${k}" style="background:${v[0]}" aria-label="${k} accent"></button>`).join('');
+$('swatches').onclick=e=>{const b=e.target.closest('.swatch');if(b){S.accent=b.dataset.acc;save();applyAppearance()}};
+function toast(m,kind){const box=$('toasts'),t=document.createElement('div');t.className='toast'+(kind?' '+kind:'');t.textContent=m;box.appendChild(t);
+ setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)},3200);while(box.children.length>3)box.firstChild.remove()}
+const PRESETS={
+ balanced:{t:'Balanced',d:'Auto performance with full overlays.',v:{profile:'auto',smooth:5,camW:640,camFps:60,res:160,mp:1,swapSoft:1,hud:0,avatar:0,'ov.mesh':1,'ov.cont':1,'ov.box':1,'ov.trail':1,'ov.vel':1}},
+ speed:{t:'Max speed',d:'Lowest latency for modest phones.',v:{profile:'max',smooth:3,camW:480,camFps:60,res:120,swapSoft:0,hud:1,'ov.mesh':0,'ov.cont':0,'ov.trail':0}},
+ quality:{t:'Max quality',d:'HD camera and finest tracking.',v:{profile:'max',smooth:6,camW:1280,camFps:30,res:240,swapSoft:1,'ov.mesh':1,'ov.cont':1}},
+ privacy:{t:'Privacy first',d:'Cartoon avatar hides your face; nothing is sent.',v:{avatar:1,send:0,'ov.mesh':0,'ov.cont':0}},
+ stream:{t:'Clean stream',d:'Smooth video with minimal overlays.',v:{profile:'balanced',smooth:6,hud:0,avatar:0,'ov.mesh':0,'ov.cont':0,'ov.box':0,'ov.trail':0,'ov.vel':0}}};
+function syncControls(){document.querySelectorAll('[data-k]').forEach(el=>{const v=get(S,el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else if(v!=null)el.value=v})}
+function applyPreset(id){const p=PRESETS[id];for(const k in p.v)put(S,k,p.v[k]);save();syncControls();applyAppearance();relayout();if(S.mp)MP.load();if(mode==='cam')startCam();toast('Preset applied: '+p.t)}
+$('presetGrid').innerHTML=Object.entries(PRESETS).map(([k,p])=>`<button type="button" class="preset" data-p="${k}"><b>${p.t}</b><span>${p.d}</span></button>`).join('');
+$('presetGrid').onclick=e=>{const b=e.target.closest('.preset');if(b)applyPreset(b.dataset.p)};
+function tog(k){put(S,k,get(S,k)?0:1);save();syncControls();applyAppearance();if(k==='mp'&&S.mp)MP.load();toast((get(S,k)?'On: ':'Off: ')+k)}
+const TABS=[['live','Live workspace'],['met','Analytics'],['thinking','@Thinking'],['sim','Simulation lab'],['studio','Face studio'],['set','Configuration'],['log','Activity log']];
+const CMDS=[['Start or stop camera','C',()=>$('bCam').click()],['Start demo simulator','',()=>$('quickSim').click()],['Take snapshot','S',()=>$('bSnap').click()],
+ ...TABS.map(([t,l],i)=>['Go to '+l,String(i+1),()=>activateTab(t)]),
+ ['Calibrate neutral face','',()=>Calib.start()],['Toggle face mesh','M',()=>tog('ov.mesh')],['Toggle avatar mode','A',()=>tog('avatar')],['Toggle performance overlay','H',()=>tog('hud')],
+ ['Cycle theme','T',()=>{const o=['dark','light','amoled','contrast'];S.theme=o[(o.indexOf(S.theme)+1)%o.length];save();syncControls();applyAppearance();toast('Theme: '+S.theme)}],
+ ['Toggle icons-only sidebar','R',()=>tog('rail')],...Object.entries(PRESETS).map(([k,p])=>['Preset: '+p.t,'',()=>applyPreset(k)])];
+let cmdSel=0,cmdF=[];
+function cmdRender(){const q=$('cmdIn').value.toLowerCase();cmdF=CMDS.filter(c=>c[0].toLowerCase().includes(q));cmdSel=clamp(cmdSel,0,Math.max(cmdF.length-1,0));
+ $('cmdList').innerHTML=cmdF.length?cmdF.map((c,i)=>`<div class="cmd-item${i===cmdSel?' on':''}" role="option" data-i="${i}"><span>${escapeHtml(c[0])}</span>${c[1]?`<kbd>${c[1]}</kbd>`:''}</div>`).join(''):'<div class="empty">No matching commands</div>';
+ const on=$('cmdList').querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest'})}
+const cmdOpen=()=>{$('cmdk').hidden=false;$('cmdIn').value='';cmdSel=0;cmdRender();$('cmdIn').focus()},cmdClose=()=>{$('cmdk').hidden=true},cmdRun=i=>{const c=cmdF[i];cmdClose();if(c)c[2]()};
+$('cmdBtn').onclick=cmdOpen;$('cmdIn').oninput=()=>{cmdSel=0;cmdRender()};
+$('cmdList').onclick=e=>{const it=e.target.closest('.cmd-item');if(it)cmdRun(+it.dataset.i)};
+$('cmdk').onclick=e=>{if(e.target.id==='cmdk')cmdClose()};
+$('cmdIn').onkeydown=e=>{if(e.key==='ArrowDown'){cmdSel=Math.min(cmdSel+1,cmdF.length-1);cmdRender();e.preventDefault()}else if(e.key==='ArrowUp'){cmdSel=Math.max(cmdSel-1,0);cmdRender();e.preventDefault()}else if(e.key==='Enter')cmdRun(cmdSel);else if(e.key==='Escape')cmdClose()};
+addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('cmdk').hidden?cmdOpen():cmdClose();return}
+ if(!$('cmdk').hidden||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea'))return;
+ const k=e.key.toLowerCase(),c=CMDS.find(c=>c[1].toLowerCase()===k);
+ if(c){e.preventDefault();c[2]()}else if(k==='?'||k==='/'){e.preventDefault();cmdOpen()}});
+applyAppearance();
+
 window.FaceAI={version:'4.1.0',start:startCam,simulate:startSim,stop,on:fn=>addEventListener('faceai',e=>fn(e.detail)),get records(){return rec},get intelligence(){return Intelligence.latest},get capabilities(){return ['adaptive performance governor','One Euro landmark smoothing','neutral-face expression calibration','configurable camera resolution and frame rate','settings export, import and reset','MediaPipe face landmarks','52 blendshape coefficients','facial action-signal estimation','temporal blink and pattern events','head-pose estimation','approximate iris gaze','adaptive fallback tracking','Kalman and optical-flow fusion','explainable @Thinking signal synthesis','image landmark geometry profiles','weighted facial proportion comparison (non-identifying)','appearance filter simulation','geometry-guided synthetic avatar','image compression and export','model adapter interface','session export']},thinking:Think,registerModel,getModels:()=>Array.from(ModelAdapters.keys()),runModelAdapters};
 layout(640,480);sync();if(S.mp)MP.load();if(S.send&&S.url)Link.connect();requestAnimationFrame(loop);
 
