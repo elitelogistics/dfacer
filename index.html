@@ -23,7 +23,7 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
 .log-actions{display:flex;gap:8px}.logbox{margin-top:13px;padding:15px;background:#080e18;border:1px solid var(--line-soft);border-radius:13px;color:#9fb4cc;font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;max-height:560px;overflow:auto;min-height:170px}.empty-state{padding:32px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px;font-size:12px}.disclaimer{padding:12px 14px;border:1px solid rgba(244,191,115,.2);border-radius:12px;background:rgba(244,191,115,.045);color:#cdb58f;font-size:10px;line-height:1.6}
 .mobile-nav{display:none}.hide-desktop{display:none!important}
 @media(max-width:1050px){.app{grid-template-columns:210px minmax(0,1fr)}.live-layout{grid-template-columns:minmax(0,1.3fr) minmax(260px,.8fr)}.workspace{padding:24px 22px 42px}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.app{display:block}.sidebar{display:none}.workspace{padding:20px 14px 96px}.topbar{margin-bottom:20px;align-items:flex-start}.top-actions{gap:6px}.top-actions .status-pill{display:none}.brand-mobile{display:flex;align-items:center;gap:9px}.brand-mobile .brand-mark{width:34px;height:34px;border-radius:11px;font-size:16px}.brand-mobile .brand-name{font-size:12px}.topbar-title{display:flex;align-items:center;gap:11px}.topbar-title .eyebrow{font-size:9px}.topbar-title h1{font-size:22px}.live-layout,.sim-layout,.think-layout,.settings-layout{grid-template-columns:1fr}.live-side{grid-template-columns:1fr 1fr}.live-side .panel:first-child{grid-column:1/-1}.quick-metrics{gap:7px}.metric{padding:11px}.metric b{font-size:18px}.panel{padding:14px;border-radius:15px}.section-head{margin-bottom:13px}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;z-index:20;left:0;right:0;bottom:0;padding:7px max(8px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));background:rgba(7,12,21,.94);backdrop-filter:blur(20px);border-top:1px solid var(--line);gap:2px}.mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:var(--muted-2);padding:5px 1px;border-radius:9px;font-size:9px}.mobile-nav button .nav-icon{font-size:16px}.mobile-nav button.on{color:var(--cyan);background:rgba(113,221,244,.08)}.field input:not([type=range]),.field select{min-width:112px}.grid{gap:7px}.c{padding:10px}.c b{font-size:15px}}
+@media(max-width:760px){.app{display:block}.sidebar{display:none}.workspace{padding:20px 14px 96px}.topbar{margin-bottom:20px;align-items:flex-start}.top-actions{gap:6px}.top-actions .status-pill{display:none}.brand-mobile{display:flex;align-items:center;gap:9px}.brand-mobile .brand-mark{width:34px;height:34px;border-radius:11px;font-size:16px}.brand-mobile .brand-name{font-size:12px}.topbar-title{display:flex;align-items:center;gap:11px}.topbar-title .eyebrow{font-size:9px}.topbar-title h1{font-size:22px}.live-layout,.sim-layout,.think-layout,.settings-layout{grid-template-columns:1fr}.live-side{grid-template-columns:1fr 1fr}.live-side .panel:first-child{grid-column:1/-1}.quick-metrics{gap:7px}.metric{padding:11px}.metric b{font-size:18px}.panel{padding:14px;border-radius:15px}.section-head{margin-bottom:13px}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;z-index:20;left:0;right:0;bottom:0;padding:7px max(8px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));background:rgba(7,12,21,.94);backdrop-filter:blur(20px);border-top:1px solid var(--line);gap:2px}.mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:var(--muted-2);padding:5px 1px;border-radius:9px;font-size:9px}.mobile-nav button .nav-icon{font-size:16px}.mobile-nav button.on{color:var(--cyan);background:rgba(113,221,244,.08)}.field input:not([type=range]),.field select{min-width:112px}.grid{gap:7px}.c{padding:10px}.c b{font-size:15px}}
 @media(max-width:430px){.live-side{grid-template-columns:1fr}.live-side .panel:first-child{grid-column:auto}.quick-metrics .metric b{font-size:16px}.quick-metrics .metric span{font-size:9px}.metrics-grid{grid-template-columns:1fr 1fr}.stage-tools{right:8px;top:8px}.stage-tools button{width:33px;height:32px}.stage-status{left:8px;top:8px}.primary-actions{gap:7px}.btn{padding:9px 11px}.top-actions .btn{font-size:10px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -132,6 +132,10 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
 
   <section class="tab" id="t-studio" hidden>
    <div class="section-head"><div><h2>Face geometry & appearance studio</h2><p>Compare measurable facial proportions, simulate image appearance and render a geometry-guided avatar.</p></div><span class="panel-kicker">V4.0 · LOCAL IMAGE LAB</span></div>
+   <div class="panel" style="margin-bottom:14px" id="v4SwapPanel"><div class="panel-head"><div><div class="panel-kicker">DNYF FACER · EXPERIMENTAL</div><h2 style="margin-top:4px">Face Swap Lab</h2></div><span class="status-pill">LOCAL SOURCE PREPARATION</span></div>
+    <p class="v4-note">Stage 1: prepare a permitted reference image and extract its facial landmarks locally. Use only images you own or have permission to use. This prototype is not a neural identity-transfer system.</p>
+    <div class="v4-grid"><div><h3>Reference face</h3><input class="v4-file" id="v4SwapImage" type="file" accept="image/*"><img id="v4SwapPreview" class="v4-preview" alt="Selected reference face preview" hidden><p class="v4-note" id="v4SwapStatus">Select a clear, front-facing image containing one visible face.</p></div><div><h3>Preparation status</h3><div class="v4-results" id="v4SwapStats"><div class="v4-stat"><b>WAITING</b><span>Source image</span></div><div class="v4-stat"><b>—</b><span>Landmark points</span></div></div><button class="btn primary" id="v4SwapAnalyze" type="button" disabled>Extract source landmarks</button><button class="btn" id="v4SwapToggle" type="button" disabled>Enable live face warp</button></div></div>
+   </div>
    <div class="panel" style="margin-bottom:14px"><div class="panel-head"><div><div class="panel-kicker">Input images</div><h2 style="margin-top:4px">Primary face and comparison face</h2></div><span class="status-pill">IMAGE PROCESSING</span></div>
     <div class="v4-grid">
      <div><h3>Image A · Primary</h3><input class="v4-file" id="v4ImageA" type="file" accept="image/*"><img id="v4PreviewA" class="v4-preview" alt="Primary source image" hidden><canvas id="v4PreviewCanvasA" class="v4-preview" width="640" height="480" hidden></canvas><p class="v4-note" id="v4StatusA">Choose a clear, front-facing image with one visible face.</p><div class="v4-results" id="v4StatsA"></div></div>
@@ -185,9 +189,45 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
     <div class="panel settings-card"><div class="panel-kicker">Viewport</div><h3 style="margin-top:5px">Visual overlays</h3><p>Choose the tracking indicators shown on the live preview.</p>
      <label class="chk">Mirror front-facing camera<input type="checkbox" data-k="mirror"></label><label class="chk">Face boundary outline<input type="checkbox" data-k="ov.box"></label><label class="chk">Motion trajectory trail<input type="checkbox" data-k="ov.trail"></label><label class="chk">Velocity vector<input type="checkbox" data-k="ov.vel"></label><label class="chk">Facial landmark mesh<input type="checkbox" data-k="ov.mesh"></label><label class="chk">Eye, brow, lip and iris contours<input type="checkbox" data-k="ov.cont"></label><label class="chk">Expression-following avatar<input type="checkbox" data-k="avatar"></label>
     </div>
+    <div class="panel settings-card"><div class="panel-kicker">Performance and intelligence</div><h3 style="margin-top:5px">Speed, smoothing and calibration</h3><p>Tune responsiveness for your device and personalise expression readings.</p>
+     <label class="field"><span>Performance profile<small>Auto adapts the detection rate to your device load.</small></span><select data-k="profile"><option value="auto">Auto (recommended)</option><option value="saver">Battery saver · 15 Hz</option><option value="balanced">Balanced · 30 Hz</option><option value="max">Maximum · every frame</option></select></label>
+     <label class="field"><span>Landmark smoothing<small>Steady when still, instant when moving fast. 0 turns it off.</small></span><input type="range" min="0" max="10" data-k="smooth"></label>
+     <label class="field"><span>Camera resolution<small>Lower is faster. Restarts the camera.</small></span><select data-k="camW"><option value="480">Fast · 480 px</option><option value="640">Balanced · 640 px</option><option value="1280">HD · 1280 px</option></select></label>
+     <label class="field"><span>Camera frame rate</span><select data-k="camFps"><option value="30">30 fps</option><option value="60">60 fps</option></select></label>
+     <label class="chk">Apply neutral-face calibration<input type="checkbox" data-k="calib"></label>
+     <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button class="btn small primary" id="calStart" type="button">Calibrate (2 s)</button><button class="btn small" id="calClear" type="button">Clear calibration</button></div>
+     <label class="chk">Show performance overlay<input type="checkbox" data-k="hud"></label>
+     <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button class="btn small" id="setExp" type="button">Export settings</button><button class="btn small" id="setImp" type="button">Import settings</button><button class="btn small danger" id="setRst" type="button">Reset all</button></div><input type="file" id="setFile" accept="application/json" hidden>
+     <p class="note">Calibration data stays in this browser. Smoothing and the performance profile apply to the landmark runtime.</p>
+    </div>
     <div class="panel settings-card"><div class="panel-kicker">Developer tools</div><h3 style="margin-top:5px">Model adapters</h3><p>Extension point for separately supplied inference modules.</p>
      <label class="chk">Enable experimental model adapters<input type="checkbox" data-k="plugins"></label><p class="note">Adapters must be registered by application code through FaceAI.registerModel(name, adapter). Enabling this option does not download or train a new model.</p><button class="btn small" id="viewThinking" type="button">Open @Thinking module ↗</button>
     </div>
+
+    <!-- DNYF CLOUD SESSION INTEGRATION -->
+    <div class="panel settings-card" id="cloudAccountPanel">
+     <div class="panel-kicker">DNYF CLOUD</div>
+     <h3 style="margin-top:5px">Account and session sync</h3>
+     <p>Sign in to Supabase and optionally save session metadata to your authenticated DNYF Facer API.</p>
+     <label class="field"><span>Supabase project URL</span><input id="cloudProjectUrl" type="url" value="https://glthrbxsixsoiyzlahql.supabase.co"></label>
+     <label class="field"><span>Publishable key <small>Browser-safe public key only</small></span><input id="cloudPublishableKey" type="password" placeholder="sb_publishable_"></label>
+     <label class="field"><span>Email</span><input id="cloudEmail" type="email" autocomplete="username"></label>
+     <label class="field"><span>Password</span><input id="cloudPassword" type="password" autocomplete="current-password"></label>
+     <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+      <button class="btn small" id="cloudSignIn" type="button">Sign in</button>
+      <button class="btn small" id="cloudSignUp" type="button">Create account</button>
+      <button class="btn small danger" id="cloudSignOut" type="button">Sign out</button>
+     </div>
+     <label class="field"><span>Backend API base URL <small>HTTPS or localhost for local testing</small></span><input id="cloudApiUrl" type="url" placeholder="https://your-backend-host"></label>
+     <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+      <button class="btn small primary" id="cloudSaveSession" type="button">Save session</button>
+      <button class="btn small" id="cloudRefreshSessions" type="button">Refresh history</button>
+     </div>
+     <p class="note" id="cloudStatus" role="status" aria-live="polite">Cloud is not configured. Local processing remains available.</p>
+     <div class="note" id="cloudSessionHistory">No cloud session history loaded.</div>
+     <p class="note">Only metadata is sent when you press Save session. Camera frames, images, landmarks and expression data are not uploaded. Image upload consent remains false.</p>
+    </div>
+
    </div>
   </section>
 
@@ -197,7 +237,7 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
   </section>
  </main>
 </div>
-<nav class="mobile-nav" aria-label="Mobile navigation"><button data-t="live" class="on" aria-current="page"><span class="nav-icon">◉</span>Live</button><button data-t="met"><span class="nav-icon">▥</span>Stats</button><button data-t="thinking"><span class="nav-icon">✧</span>Think</button><button data-t="sim"><span class="nav-icon">⌁</span>Sim</button><button data-t="set"><span class="nav-icon">⚙</span>Setup</button><button data-t="log"><span class="nav-icon">≋</span>Log</button></nav>
+<nav class="mobile-nav" aria-label="Mobile navigation"><button data-t="live" class="on" aria-current="page"><span class="nav-icon">◉</span>Live</button><button data-t="met"><span class="nav-icon">▥</span>Stats</button><button data-t="thinking"><span class="nav-icon">✧</span>Think</button><button data-t="sim"><span class="nav-icon">⌁</span>Sim</button><button data-t="studio"><span class="nav-icon">◈</span>Studio</button><button data-t="set"><span class="nav-icon">⚙</span>Setup</button><button data-t="log"><span class="nav-icon">≋</span>Log</button></nav>
 <script>
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const log=m=>note(m);
@@ -269,12 +309,12 @@ class Engine{
   if(!z){z=this.skin.measure(img.data,W,H,pred);
    if(pred&&(!z||z.conf<.4)){const f=this.skin.measure(img.data,W,H,null);if(f&&f.conf>=.4)z=f}}
   if(z&&z.conf<.3)z=null;
-  const g=gray(img.data,W*H);let fl={dx:0,dy:0,sat:false,n:0};
+  const g=zIn?null:gray(img.data,W*H);let fl={dx:0,dy:0,sat:false,n:0};
   if(z){
    if(!this.kx.init||this.lost>.8){this.kx.reset(z.x);this.ky.reset(z.y);this.w=z.w;this.h=z.h}
    else{this.kx.update(z.x);this.ky.update(z.y);this.w+=.4*(z.w-this.w);this.h+=.4*(z.h-this.h);
-    fl=flow(this.pg,g,W,H,{x:this.kx.x,y:this.ky.x,w:this.w,h:this.h});
-    if(fl.n&&!fl.sat){this.kx.v+=.25*(fl.dx/dt-this.kx.v);this.ky.v+=.25*(fl.dy/dt-this.ky.v)}}
+    if(!zIn){fl=flow(this.pg,g,W,H,{x:this.kx.x,y:this.ky.x,w:this.w,h:this.h});
+     if(fl.n&&!fl.sat){this.kx.v+=.25*(fl.dx/dt-this.kx.v);this.ky.v+=.25*(fl.dy/dt-this.ky.v)}}}
    this.roll+=.5*(z.roll-this.roll);this.lost=0;
    if(!zIn&&z.conf>.6)this.skin.adapt(z)
   }else if(this.kx.init){
@@ -287,25 +327,62 @@ class Engine{
 }
 
 /* Optional landmark upgrade: MediaPipe Face Landmarker, loaded at runtime (needs internet once) */
-const MP={ready:false,loading:false,lm:null,
+const MP={ready:false,loading:false,lm:null,lastDetectAt:0,lastResult:null,
  async load(){
-  if(this.ready||this.loading)return;this.loading=true;log('Loading landmark model (needs internet)…');
+  if(this.ready)return;if(this.loading){while(this.loading)await new Promise(r=>setTimeout(r,80));if(!this.ready)throw new Error('Live landmark model failed to load.');return}this.loading=true;log('Loading landmark model (needs internet)…');
   try{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(V+'/vision_bundle.mjs'),
    fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
-   this.mod=m;const mk=d=>m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:3,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
+   this.mod=m;const mk=d=>m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
    try{this.m=await mk('GPU')}catch(e){this.m=await mk('CPU')}
    this.ready=true;log('Landmark model ready.')
   }catch(e){log('Landmarks unavailable ('+e.message+'). The built-in tracker keeps running.')}
   this.loading=false},
  measure(video,t,W,H){
-  if(!this.ready)return null;let r;try{r=this.m.detectForVideo(video,t)}catch(e){return null}
-  const L=r.faceLandmarks&&r.faceLandmarks[0];if(!L){this.lm=null;return null}
-  let a=1,b=0,c=1,d=0;for(const p of L){if(p.x<a)a=p.x;if(p.x>b)b=p.x;if(p.y<c)c=p.y;if(p.y>d)d=p.y}
-  const z={x:(a+b)/2*W,y:(c+d)/2*H,w:(b-a)*W,h:(d-c)*H,roll:0,conf:1},M=r.facialTransformationMatrixes&&r.facialTransformationMatrixes[0];
+  if(!this.ready)return null;
+  if(this.lastDetectAt&&t-this.lastDetectAt<Perf.interval())return this.lastResult;
+  this.lastDetectAt=t;const td=performance.now();
+  let r;
+  try{r=this.m.detectForVideo(video,t)}
+  catch(e){this.lastResult=null;this.lm=null;Smooth.x=null;return null}
+  Perf.noteDetect(performance.now()-td);
+  const L0=r.faceLandmarks&&r.faceLandmarks[0];
+  if(!L0){this.lm=null;this.lastResult=null;Smooth.x=null;return null}
+  const L=Smooth.apply(L0,t);
+  let a=1,b=0,c=1,d=0;
+  for(const p of L){if(p.x<a)a=p.x;if(p.x>b)b=p.x;if(p.y<c)c=p.y;if(p.y>d)d=p.y}
+  const z={x:(a+b)/2*W,y:(c+d)/2*H,w:(b-a)*W,h:(d-c)*H,roll:0,conf:1};
+  const M=r.facialTransformationMatrixes&&r.facialTransformationMatrixes[0];
   if(M){const q=M.data,D=180/Math.PI;z.pose={pitch:Math.atan2(q[6],q[10])*D,yaw:Math.asin(clamp(-q[2],-1,1))*D,roll:Math.atan2(q[1],q[0])*D};z.roll=z.pose.roll/D}
   const B=r.faceBlendshapes&&r.faceBlendshapes[0];
   if(B){const g=n=>(B.categories.find(k=>k.categoryName===n)||{}).score||0;z.blink=(g('eyeBlinkLeft')+g('eyeBlinkRight'))/2;z.jaw=g('jawOpen');z.bs={};for(const c of B.categories)z.bs[c.categoryName]=c.score}
-  this.lm=L;return z}};
+  Calib.apply(z);this.lm=L;this.lastResult=z;return z
+ }};
+
+/* V4.1 performance governor, adaptive landmark smoothing, expression calibration and settings tools */
+const Perf={ms:0,noteDetect(d){this.ms=this.ms?this.ms*.8+d*.2:d},
+ interval(){const p=S.profile;return p==='saver'?66:p==='balanced'?33:p==='max'?0:clamp(this.ms*1.4,0,90)}};
+const Smooth={x:null,t:0,
+ apply(L,t){const n=L.length,k=S.smooth;if(!k)return L;
+  if(!this.x||this.x.length!==n*2){this.x=new Float32Array(n*2);for(let i=0;i<n;i++){this.x[2*i]=L[i].x;this.x[2*i+1]=L[i].y}this.t=t;return L}
+  const dt=Math.max((t-this.t)/1000,.001),minC=.4+(10-k)*.5,out=new Array(n);this.t=t;
+  for(let i=0;i<n;i++){const o=2*i,X=L[i].x,Y=L[i].y,sp=Math.hypot(X-this.x[o],Y-this.x[o+1])/dt,a=1/(1+1/(2*Math.PI*(minC+12*sp)*dt));
+   this.x[o]+=a*(X-this.x[o]);this.x[o+1]+=a*(Y-this.x[o+1]);out[i]={x:this.x[o],y:this.x[o+1],z:L[i].z}}
+  return out}};
+const Calib={base:null,on:false,n:0,sum:{},end:0,
+ start(){if(!MP.ready)return note('Turn on face landmarks and start the camera first.',true);this.on=true;this.sum={};this.n=0;this.end=performance.now()+2500;note('Hold a relaxed, neutral face for 2 seconds.')},
+ clear(){this.base=null;try{localStorage.removeItem('dnyf-calib')}catch(e){}note('Calibration cleared.')},
+ apply(z){const bs=z.bs;if(!bs)return;
+  if(this.on){for(const k in bs)this.sum[k]=(this.sum[k]||0)+bs[k];this.n++;
+   if(performance.now()>this.end){this.on=false;if(this.n>3){this.base={};for(const k in this.sum)this.base[k]=this.sum[k]/this.n;try{localStorage.setItem('dnyf-calib',JSON.stringify(this.base))}catch(e){}note('Neutral face calibrated.')}else note('Calibration failed: no face was detected.',true)}return}
+  if(this.base&&S.calib){for(const k in bs){const b=this.base[k]||0;bs[k]=clamp((bs[k]-b)/Math.max(.2,1-b),0,1)}z.blink=(bs.eyeBlinkLeft+bs.eyeBlinkRight)/2;z.jaw=bs.jawOpen}}};
+try{Calib.base=JSON.parse(localStorage.getItem('dnyf-calib')||'null')}catch(e){}
+function hud(){cx.save();cx.font='12px monospace';cx.textAlign='left';cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(6,dh-26,Math.min(dw-12,340),20);cx.fillStyle='#7ee0a8';
+ cx.fillText(`${fps.toFixed(0)} fps · detect ${Perf.ms.toFixed(1)} ms · every ${Math.round(Perf.interval())} ms · ${S.profile}`,12,dh-12);cx.restore()}
+$('calStart').onclick=()=>Calib.start();$('calClear').onclick=()=>Calib.clear();
+$('setExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='dnyf-facer-settings.json';a.click()};
+$('setImp').onclick=()=>$('setFile').click();
+$('setFile').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!j||typeof j!=='object')throw 0;for(const k of Object.keys(S))if(k in j)S[k]=j[k];save();location.reload()}catch(x){note('That settings file is not valid.',true)}};
+$('setRst').onclick=()=>{if(confirm('Reset all settings to defaults?')){try{localStorage.removeItem('faceai-settings2');localStorage.removeItem('dnyf-calib')}catch(e){}location.reload()}};
 
 /* Device motion sensors (accelerometer + gyroscope) */
 const Sen={rot:0,acc:0,moving:false,on:false,
@@ -400,7 +477,7 @@ class Sim{
   this.truth=this.pos(this.p)}}
 
 /* ---------- Application ---------- */
-let S={ov:{box:1,trail:1,vel:1,mesh:1,cont:1},mirror:1,res:160,rv:4,url:'',send:0,facing:'user',mp:1,sen:0,avatar:0,intel:1,plugins:0};
+let S={ov:{box:1,trail:1,vel:1,mesh:1,cont:1},mirror:1,res:160,rv:4,url:'',send:0,facing:'user',mp:1,sen:0,avatar:0,intel:1,plugins:0,profile:'auto',smooth:5,camW:640,camFps:60,calib:1,hud:0};
 try{const s=JSON.parse(localStorage.getItem('faceai-settings2')||'{}');S={...S,...s,ov:{...S.ov,...(s.ov||{})}}}catch(e){}
 S.sen=0;
 const save=()=>{try{localStorage.setItem('faceai-settings2',JSON.stringify(S))}catch(e){}};
@@ -432,15 +509,15 @@ const Link={ws:null,n:0,
 function layout(vw,vh){const k=S.res/Math.max(vw,vh);W=Math.round(vw*k);H=Math.round(vh*k);wc.width=W;wc.height=H;
  dw=vw>=vh?480:360;dh=Math.round(dw*vh/vw);cv.width=dw;cv.height=dh;eng=new Engine();eng.kx.q=eng.ky.q=qv();tr=[];resetStats()}
 function relayout(){if(mode==='cam')layout(video.videoWidth,video.videoHeight);else{layout(640,480);if(mode==='sim')sim=new Sim(W,H)}}
-function stop(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}mode=null;Intelligence.reset();cx.clearRect(0,0,dw,dh);if($('sideRuntime'))$('sideRuntime').textContent='Engine ready · waiting for input';if($('stageStatus'))$('stageStatus').textContent='NO INPUT';}
+function stop(){cloudFinishSession();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}mode=null;Intelligence.reset();cx.clearRect(0,0,dw,dh);if($('sideRuntime'))$('sideRuntime').textContent='Engine ready · waiting for input';if($('stageStatus'))$('stageStatus').textContent='NO INPUT';}
 async function startCam(){
  stop();
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){note('This page cannot use the camera here (not a secure page, or it is inside another app).\nOpen it in Chrome from an https:// address.',true);return sync()}
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:640},height:{ideal:480},frameRate:{ideal:60}},audio:false});
-  video.srcObject=stream;await video.play();layout(video.videoWidth,video.videoHeight);mode='cam';note('');ev('Camera started, working size '+W+'×'+H)
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:S.facing,width:{ideal:S.camW},height:{ideal:Math.round(S.camW*3/4)},frameRate:{ideal:S.camFps}},audio:false});
+  video.srcObject=stream;await video.play();layout(video.videoWidth,video.videoHeight);mode='cam';cloudBeginSession();note('');ev('Camera started, working size '+W+'×'+H)
  }catch(e){note({NotAllowedError:'Camera permission was denied. Tap the lock icon by the address, set Camera to Allow, then reload.',NotFoundError:'No camera was found on this device.',NotReadableError:'The camera is busy in another app. Close it and try again.'}[e.name]||e.message,true)}
  sync()}
-function startSim(){stop();layout(640,480);sim=new Sim(W,H);mode='sim';note('');ev('Simulator started');sync()}
+function startSim(){stop();layout(640,480);sim=new Sim(W,H);mode='sim';cloudBeginSession();note('');ev('Simulator started');sync()}
 function sync(){
  $('bCam').textContent=mode==='cam'?'Stop camera':'Start camera';$('bCam').classList.toggle('on',mode==='cam');
  $('bSim').textContent=mode==='sim'?'Stop simulator':'Start simulator';$('bSim').classList.toggle('on',mode==='sim');
@@ -451,17 +528,19 @@ function loop(now){
  if(mode==='sim'){sim.speed=+$('spd').value;sim.frame(last?clamp((now-last)/1000,.001,.1):1/60);src=sim.c}
  else{if(video.readyState<2||video.currentTime===lastCT)return;lastCT=video.currentTime;src=video}
  const t0=performance.now();if(last)fps+=(1000/Math.max(now-last,1)-fps)*.1;last=now;
- wx.drawImage(src,0,0,W,H);const img=wx.getImageData(0,0,W,H);
- const z=mode==='cam'&&S.mp&&MP.ready?MP.measure(video,now,W,H):null,s=eng.step(img,W,H,now,z);
+ const useMP=mode==='cam'&&S.mp&&MP.ready;
+ const z=useMP?MP.measure(video,now,W,H):null;
+ const img=z?{data:null}:(wx.drawImage(src,0,0,W,H),wx.getImageData(0,0,W,H));
+ const s=eng.step(img,W,H,now,z);
  s.device={rot:Sen.rot,acc:Sen.acc,moving:Sen.moving};if(s.bs){const x=expr(s.bs);s.expr=x.label;s.emoji=x.emoji;s.ev=x.v}
  s.intelligence=S.intel&&s.bs?Intelligence.update(s,video):null;
- N++;if(!s.found)lostN++;
+ N++;if(cloudSessionStartedAt)cloudFrameCount++;if(!s.found)lostN++;
  if(mode==='sim'&&s.tracking){const e=Math.hypot(s.x-sim.truth.x,s.y-sim.truth.y);errS+=e*e;errN++;errMax=Math.max(errMax,e);s.err=e}
  tr.push([s.x,s.y]);if(tr.length>40)tr.shift();
  rec.push({t:+now.toFixed(1),found:s.found,x:s.x,y:s.y,w:s.w,h:s.h,roll:s.roll,vx:s.vx,vy:s.vy,conf:s.conf,mode:s.mode,pose:s.pose||null,blink:s.blink,jaw:s.jaw,err:s.err,expr:s.expr,device:s.device,intelligence:s.intelligence});
  if(rec.length>900)rec.shift();
  Link.push(s);dispatchEvent(new CustomEvent('faceai',{detail:s}));
- draw(src,s);if(N%4===0)ui(s,performance.now()-t0)}
+ draw(src,s);if(S.hud)hud();if(N%4===0)ui(s,performance.now()-t0)}
 
 function avatar(L,s,k){
  const P=i=>[L[i].x*dw,L[i].y*dh],e=s.ev||{};
@@ -473,11 +552,119 @@ function avatar(L,s,k){
  for(const br of[[70,63,105,66,107],[336,296,334,293,300]]){cx.beginPath();br.forEach((i,j)=>{const[x,y]=P(i);j?cx.lineTo(x,y+up):cx.moveTo(x,y+up)});cx.stroke()}
  const a=P(61),b=P(291),u=P(13),d=P(14),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
  cx.fillStyle='#7a1f2b';cx.beginPath();cx.moveTo(...a);cx.quadraticCurveTo(2*u[0]-m[0],2*u[1]-m[1],...b);cx.quadraticCurveTo(2*d[0]-m[0],2*d[1]-m[1],...a);cx.fill()}
+
+const V4Warp={triangles:null,last:0,error:false,points:null,layer:null,mask:null};
+function V4WarpBuildReset(){
+ V4Warp.triangles=null;V4Warp.last=0;V4Warp.error=false;V4Warp.points=null;
+}
+function V4WarpBuildTriangles(){
+ const FL=MP.mod&&MP.mod.FaceLandmarker,edges=FL&&FL.FACE_LANDMARKS_TESSELATION;
+ if(!edges||!edges.length)throw new Error('MediaPipe tessellation topology unavailable.');
+ const adj=Array.from({length:V4.swap.landmarks.length},()=>new Set());
+ for(const e of edges){
+  if(e.start<adj.length&&e.end<adj.length){
+   adj[e.start].add(e.end);adj[e.end].add(e.start);
+  }
+ }
+ const out=[];
+ for(let a=0;a<adj.length;a++){
+  const ns=[...adj[a]].filter(b=>b>a).sort((x,y)=>x-y);
+  for(let i=0;i<ns.length;i++)
+   for(let j=i+1;j<ns.length;j++)
+    if(adj[ns[i]].has(ns[j]))out.push([a,ns[i],ns[j]]);
+ }
+ if(out.length<100)throw new Error('Face mesh topology incomplete: '+out.length+' triangles.');
+ V4Warp.triangles=out;return out;
+}
+function V4WarpTriangle(ctx,img,srcPts,dstPts){
+ const [s0,s1,s2]=srcPts,[d0,d1,d2]=dstPts;
+ const x1=s1.x-s0.x,y1=s1.y-s0.y,x2=s2.x-s0.x,y2=s2.y-s0.y;
+ const den=x1*y2-x2*y1;
+ if(Math.abs(den)<1e-7)return;
+ const X1=d1.x-d0.x,Y1=d1.y-d0.y,X2=d2.x-d0.x,Y2=d2.y-d0.y;
+ const a=(X1*y2-X2*y1)/den,c=(X2*x1-X1*x2)/den;
+ const b=(Y1*y2-Y2*y1)/den,d=(Y2*x1-Y1*x2)/den;
+ const e=d0.x-a*s0.x-c*s0.y,f=d0.y-b*s0.x-d*s0.y;
+ ctx.save();
+ try{
+  ctx.beginPath();ctx.moveTo(d0.x,d0.y);ctx.lineTo(d1.x,d1.y);
+  ctx.lineTo(d2.x,d2.y);ctx.closePath();ctx.clip();
+  ctx.transform(a,b,c,d,e,f);ctx.drawImage(img,0,0);
+ }finally{ctx.restore()}
+}
+function V4WarpRender(target,now){
+ if(!V4.swap.enabled||!target||!V4.swap.image||!V4.swap.landmarks||now-V4Warp.last<50)return;
+ const dt=V4Warp.last?Math.min(now-V4Warp.last,100):50;V4Warp.last=now;
+ try{
+  const tris=V4Warp.triangles||V4WarpBuildTriangles();
+  const src=V4.swap.landmarks,img=V4.swap.image;
+  if(target.length!==src.length)throw new Error('Reference/live landmark counts differ.');
+  if(!V4Warp.points||V4Warp.points.length!==target.length){
+   V4Warp.points=target.map(p=>({x:p.x,y:p.y,z:p.z||0}));
+  }else{
+   const a=1-Math.exp(-dt/75);
+   for(let i=0;i<target.length;i++){
+    const p=target[i],q=V4Warp.points[i];
+    q.x+=(p.x-q.x)*a;q.y+=(p.y-q.y)*a;q.z+=((p.z||0)-q.z)*a;
+   }
+  }
+  const live=V4Warp.points,sw=img.naturalWidth,sh=img.naturalHeight;
+  if(!V4Warp.layer)V4Warp.layer=document.createElement('canvas');
+  if(!V4Warp.mask)V4Warp.mask=document.createElement('canvas');
+  const layer=V4Warp.layer,mask=V4Warp.mask;
+  if(layer.width!==dw||layer.height!==dh){layer.width=dw;layer.height=dh}
+  if(mask.width!==dw||mask.height!==dh){mask.width=dw;mask.height=dh}
+  const lx=layer.getContext('2d'),mx=mask.getContext('2d');
+  lx.setTransform(1,0,0,1,0,0);lx.globalAlpha=1;
+  lx.globalCompositeOperation='source-over';lx.filter='none';
+  lx.clearRect(0,0,dw,dh);
+  lx.imageSmoothingEnabled=true;lx.imageSmoothingQuality='medium';
+  for(const t of tris){
+   const si=t.map(i=>({x:src[i].x*sw,y:src[i].y*sh}));
+   const di=t.map(i=>({x:live[i].x*dw,y:live[i].y*dh}));
+   V4WarpTriangle(lx,img,si,di);
+  }
+
+  const oval=MP.mod.FaceLandmarker.FACE_LANDMARKS_FACE_OVAL;
+  if(!oval||!oval.length)throw new Error('MediaPipe face-oval topology unavailable.');
+  const ids=[...new Set(oval.flatMap(e=>[e.start,e.end]))].filter(i=>i<live.length);
+  if(ids.length<20)throw new Error('Face-oval mask landmarks incomplete.');
+  const center=ids.reduce((a,i)=>({x:a.x+live[i].x/ids.length,y:a.y+live[i].y/ids.length}),{x:0,y:0});
+  ids.sort((a,b)=>Math.atan2(live[a].y-center.y,live[a].x-center.x)-Math.atan2(live[b].y-center.y,live[b].x-center.x));
+
+  mx.setTransform(1,0,0,1,0,0);mx.globalAlpha=1;
+  mx.globalCompositeOperation='source-over';mx.clearRect(0,0,dw,dh);
+  mx.filter='blur(7px)';mx.fillStyle='#fff';
+  mx.beginPath();
+  ids.forEach((i,j)=>{const x=live[i].x*dw,y=live[i].y*dh;j?mx.lineTo(x,y):mx.moveTo(x,y)});
+  mx.closePath();mx.fill();mx.filter='none';
+
+  lx.globalCompositeOperation='destination-in';
+  lx.drawImage(mask,0,0,dw,dh);
+  lx.globalCompositeOperation='source-over';
+
+  cx.save();
+  try{cx.globalAlpha=.98;cx.drawImage(layer,0,0,dw,dh)}
+  finally{cx.restore()}
+
+  if(V4Warp.error){
+   V4Warp.error=false;
+   v4$('v4SwapStatus').textContent='Live geometric face warp active with feathered edge mask.';
+  }
+ }catch(e){
+  V4Warp.error=true;V4.swap.enabled=false;V4WarpBuildReset();
+  const b=v4$('v4SwapToggle');
+  b.textContent='Enable live face warp';b.disabled=!V4.swap.landmarks;
+  v4$('v4SwapStatus').textContent='Warp stopped: '+e.message;
+ }
+}
+
 function draw(src,s){
  const k=dw/W,o=S.ov,mir=mode==='cam'&&S.facing==='user'&&S.mirror,X=x=>mir?dw-x:x;
  cx.save();if(mir){cx.translate(dw,0);cx.scale(-1,1)}
  cx.drawImage(src,0,0,dw,dh);cx.lineWidth=2;cx.lineCap='butt';
  const L=S.mp&&mode==='cam'&&MP.ready?MP.lm:null;
+ if(L&&V4.swap.enabled)v4WarpRender(L,performance.now());
  if(L&&S.avatar)avatar(L,s,k);
  else if(L){const du=new MP.mod.DrawingUtils(cx),FL=MP.mod.FaceLandmarker;
   if(o.mesh)du.drawConnectors(L,FL.FACE_LANDMARKS_TESSELATION,{color:'rgba(108,199,255,.3)',lineWidth:.6});
@@ -538,6 +725,136 @@ function showExpr(s){
  $('exp').textContent=s.emoji+'  '+s.expr;
  for(const[i]of BARS)$('b_'+i).style.width=clamp(s.ev[i]||0,0,1)*100+'%'}
 
+
+  /* DNYF CLOUD SESSION INTEGRATION */
+  const CLOUD_CONFIG_KEY='dnyf-facer-cloud-config-v1';
+  const cloudDefault={projectUrl:'https://glthrbxsixsoiyzlahql.supabase.co',publishableKey:'',apiUrl:''};
+  let cloudConfig={...cloudDefault},cloudClient=null,cloudImportPromise=null;
+  let cloudSessionStartedAt=0,cloudFrameCount=0,cloudLastSession=null;
+  try{cloudConfig={...cloudDefault,...JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY)||'{}')}}catch(e){}
+
+  const cloudStatus=m=>{$('cloudStatus').textContent=m};
+  const cloudHistoryStatus=m=>{$('cloudSessionHistory').textContent=m};
+
+  function cloudReadFields(){
+    cloudConfig.projectUrl=$('cloudProjectUrl').value.trim().replace(/\/+$/,'');
+    cloudConfig.publishableKey=$('cloudPublishableKey').value.trim();
+    cloudConfig.apiUrl=$('cloudApiUrl').value.trim().replace(/\/+$/,'');
+    try{localStorage.setItem(CLOUD_CONFIG_KEY,JSON.stringify(cloudConfig))}catch(e){}
+  }
+  function cloudLoadFields(){
+    $('cloudProjectUrl').value=cloudConfig.projectUrl;
+    $('cloudPublishableKey').value=cloudConfig.publishableKey;
+    $('cloudApiUrl').value=cloudConfig.apiUrl;
+  }
+  async function cloudGetClient(){
+    cloudReadFields();
+    if(!/^https:\/\/[^/]+$/i.test(cloudConfig.projectUrl))throw Error('Enter a valid HTTPS Supabase URL.');
+    if(!cloudConfig.publishableKey)throw Error('Enter your Supabase publishable key.');
+    if(!cloudClient){
+      cloudImportPromise ||= import('https://esm.sh/@supabase/supabase-js@2');
+      const mod=await cloudImportPromise;
+      cloudClient=mod.createClient(cloudConfig.projectUrl,cloudConfig.publishableKey,{
+        auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
+      });
+    }
+    return cloudClient;
+  }
+  async function cloudGetToken(){
+    const {data,error}=await (await cloudGetClient()).auth.getSession();
+    if(error)throw error;
+    if(!data.session)throw Error('Sign in before using session sync.');
+    return data.session.access_token;
+  }
+  function cloudBeginSession(){cloudSessionStartedAt=Date.now();cloudFrameCount=0}
+  function cloudFinishSession(){
+    if(!cloudSessionStartedAt)return;
+    cloudLastSession={client_version:'4.1.0',processing_mode:'local',
+      duration_ms:Date.now()-cloudSessionStartedAt,
+      frames_processed:cloudFrameCount,upload_consent:false};
+    cloudSessionStartedAt=0;
+  }
+  function cloudCurrentSession(){
+    if(cloudSessionStartedAt)return {
+      client_version:'4.1.0',processing_mode:'local',
+      duration_ms:Date.now()-cloudSessionStartedAt,
+      frames_processed:cloudFrameCount,upload_consent:false
+    };
+    return cloudLastSession;
+  }
+  async function cloudRequest(options={}){
+    cloudReadFields();
+    let parsedApiUrl;
+    try{parsedApiUrl=new URL(cloudConfig.apiUrl)}catch(e){
+      throw Error('Enter a valid HTTPS backend URL or localhost.');
+    }
+    const localApi=parsedApiUrl.protocol==='http:'&&
+      ['localhost','127.0.0.1'].includes(parsedApiUrl.hostname);
+    if(parsedApiUrl.protocol!=='https:'&&!localApi)
+      throw Error('Use HTTPS, or localhost for local testing.');
+    if(parsedApiUrl.username||parsedApiUrl.password||parsedApiUrl.search||
+       parsedApiUrl.hash||parsedApiUrl.pathname!=='/')
+      throw Error('Enter only the backend base URL, without a path.');
+    cloudConfig.apiUrl=parsedApiUrl.origin;
+    const token=await cloudGetToken();
+    const response=await fetch(cloudConfig.apiUrl+'/api/v1/sessions',{
+      ...options,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',...(options.headers||{})}
+    });
+    let body={};try{body=await response.json()}catch(e){}
+    if(!response.ok)throw Error(body.error||body.message||'HTTP '+response.status);
+    return body;
+  }
+  async function cloudSignIn(){
+    cloudStatus('Connecting to Supabase…');
+    try{
+      const {data,error}=await (await cloudGetClient()).auth.signInWithPassword({
+        email:$('cloudEmail').value.trim(),password:$('cloudPassword').value
+      });
+      if(error)throw error;
+      $('cloudPassword').value='';
+      cloudStatus('Signed in: '+(data.user?.email||'authenticated')+'.');
+    }catch(e){cloudStatus('Sign-in failed: '+e.message)}
+  }
+  async function cloudSignUp(){
+    cloudStatus('Creating account…');
+    try{
+      const {data,error}=await (await cloudGetClient()).auth.signUp({
+        email:$('cloudEmail').value.trim(),password:$('cloudPassword').value,
+        options:{emailRedirectTo:location.href}
+      });
+      if(error)throw error;
+      $('cloudPassword').value='';
+      cloudStatus(data.session?'Account created and signed in.':'Check your email if confirmation is required.');
+    }catch(e){cloudStatus('Sign-up failed: '+e.message)}
+  }
+  async function cloudSignOut(){
+    try{
+      const {error}=await (await cloudGetClient()).auth.signOut();
+      if(error)throw error;
+      cloudStatus('Signed out. Local processing remains available.');
+      cloudHistoryStatus('Sign in to load session history.');
+    }catch(e){cloudStatus('Sign-out failed: '+e.message)}
+  }
+  async function cloudSaveSession(){
+    const payload=cloudCurrentSession();
+    if(!payload){cloudStatus('No camera or simulator session is available to save.');return}
+    cloudStatus('Saving session metadata…');
+    try{
+      await cloudRequest({method:'POST',body:JSON.stringify(payload)});
+      cloudLastSession=payload;
+      cloudStatus('Session metadata saved. No images or facial data uploaded.');
+    }catch(e){cloudStatus('Save failed: '+e.message)}
+  }
+  async function cloudRefreshSessions(){
+    cloudHistoryStatus('Loading history…');
+    try{
+      const data=await cloudRequest({method:'GET'});
+      const rows=Array.isArray(data.sessions)?data.sessions:[];
+      cloudHistoryStatus(rows.length?rows.map((x,i)=>
+        `${i+1}. ${x.created_at?new Date(x.created_at).toLocaleString():'Date unavailable'} · ${x.processing_mode} · ${Math.round((x.duration_ms||0)/1000)}s · ${x.frames_processed||0} frames`
+      ).join('\n'):'No saved sessions yet.');
+    }catch(e){cloudHistoryStatus('History failed: '+e.message)}
+  }
 /* Controls */
 const pageMeta={live:['Live workspace','Real-time facial landmarks, motion and visible expression signals.'],met:['Performance analytics','Engine telemetry and tracking quality measurements.'],thinking:['@Thinking module','Explainable synthesis of observable facial signal evidence.'],sim:['Simulation lab','Evaluate tracking against a generated reference path.'],studio:['Face geometry & appearance studio','Compare visible proportions, simulate image appearance and render avatars.'],set:['Configuration','Model runtime, viewport and connectivity preferences.'],log:['Activity log','Session events and exportable measurement records.']};
 function activateTab(name){document.querySelectorAll('.tab').forEach(t=>t.hidden=t.id!=='t-'+name);document.querySelectorAll('nav button[data-t]').forEach(b=>{const active=b.dataset.t===name;b.classList.toggle('on',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const stage=$('stage'),host=$(name==='sim'?'simStageHost':'liveStageHost');if(stage&&host&&stage.parentElement!==host)host.appendChild(stage);const m=pageMeta[name]||pageMeta.live;$('pageTitle').textContent=m[0];$('pageSubtitle').textContent=m[1];if(name==='sim'&&mode!=='sim'){$('stageStatus').textContent='SIMULATION READY';if(!mode){$('hint').innerHTML='<div class="hint-icon">⌁</div><b>Simulation is ready</b><span>Start the simulator to compare tracked position with its generated reference path.</span>';$('hint').hidden=false}}if(name==='live'){$('stageStatus').textContent=mode==='cam'?'CAMERA ACTIVE':mode==='sim'?'SIMULATOR ACTIVE':'NO INPUT';if(!mode){$('hint').innerHTML='<div class="hint-icon">◎</div><b>Camera is waiting</b><span>Start the camera to initialise facial tracking and live signal analysis.</span>';$('hint').hidden=false}}}
@@ -547,7 +864,7 @@ const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o),put=(o,p,v)=>{const a=p.s
 document.querySelectorAll('[data-k]').forEach(el=>{
  const k=el.dataset.k,v=get(S,k);if(el.type==='checkbox')el.checked=!!v;else if(v!=null)el.value=v;
  el.onchange=()=>{const val=el.type==='checkbox'?el.checked:(isNaN(+el.value)?el.value:+el.value);put(S,k,val);save();
-  if(k==='mp'&&val)MP.load();if(k==='sen'&&val)Sen.start();if(k==='res'||k==='rv')relayout();if(k==='mirror')sync();if(k==='send'&&val)Link.connect()}});
+  if(k==='mp'&&val)MP.load();if(k==='sen'&&val)Sen.start();if(k==='res'||k==='rv')relayout();if((k==='camW'||k==='camFps')&&mode==='cam')startCam();if(k==='mirror')sync();if(k==='send'&&val)Link.connect()}});
 $('url').value=S.url;$('url').onchange=()=>{S.url=$('url').value.trim();save();Link.connect()};
 $('bCam').onclick=()=>mode==='cam'?(stop(),sync()):startCam();
 $('bSim').onclick=()=>mode==='sim'?(stop(),sync()):startSim();
@@ -555,12 +872,23 @@ $('bFlip').onclick=()=>{S.facing=S.facing==='user'?'environment':'user';save();m
 $('bSnap').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dnyf-facer-snapshot.png';a.click()});
 $('bFull').onclick=()=>$('stage').requestFullscreen&&$('stage').requestFullscreen();
 $('spd').oninput=e=>{$('spdv').textContent=e.target.value+'×';resetStats()};
-$('bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({product:'DNYF Facer',version:'4.0.0',resolution:[W,H],capabilities:window.FaceAI.capabilities,frames:rec})],{type:'application/json'}));a.download='dnyf-facer-session.json';a.click()};
+$('bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({product:'DNYF Facer',version:'4.1.0',resolution:[W,H],capabilities:window.FaceAI.capabilities,frames:rec})],{type:'application/json'}));a.download='dnyf-facer-session.json';a.click()};
 $('bClr').onclick=()=>{rec.length=0;evs.length=0;$('evlog').textContent='No events yet.'};
+
+  cloudLoadFields();
+  $('cloudSignIn').onclick=cloudSignIn;
+  $('cloudSignUp').onclick=cloudSignUp;
+  $('cloudSignOut').onclick=cloudSignOut;
+  $('cloudSaveSession').onclick=cloudSaveSession;
+  $('cloudRefreshSessions').onclick=cloudRefreshSessions;
+  $('cloudProjectUrl').onchange=()=>{cloudClient=null;cloudImportPromise=null;cloudReadFields()};
+  $('cloudPublishableKey').onchange=()=>{cloudClient=null;cloudImportPromise=null;cloudReadFields()};
+  $('cloudApiUrl').onchange=cloudReadFields;
+
 
 
 /* DNYF Facer V4.0: image geometry, appearance processing, avatar and compression */
-const V4={images:{A:null,B:null},profiles:{A:null,B:null},model:null,modelLoading:false};
+const V4={images:{A:null,B:null},profiles:{A:null,B:null},model:null,modelLoading:false,swap:{image:null,url:null,name:"",landmarks:null,profile:null,enabled:false}};
 const v4$=id=>document.getElementById(id);
 function v4SetStatus(id,msg){v4$(id).textContent=msg}
 function v4LoadImage(file,slot){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith('image/'))return reject(new Error('Choose a valid image file.'));const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{V4.images[slot]={img:im,url:u,name:file.name};const el=v4$('v4Preview'+slot);el.src=u;el.hidden=slot==='A';if(slot==='A'){v4$('v4PreviewCanvasA').hidden=false;v4Filters()}else{el.hidden=false;v4$('v4PreviewCanvasB').hidden=true}v4SetStatus('v4Status'+slot,`${im.naturalWidth} × ${im.naturalHeight} · ${file.name}`);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('The selected image could not be decoded.'))};im.src=u})}
@@ -569,12 +897,66 @@ function v4Dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function v4Profile(L){const point=i=>L[i],dist=(a,b)=>v4Dist(point(a),point(b));const xs=L.map(p=>p.x),ys=L.map(p=>p.y),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);if(!w||!h)throw new Error('Face landmarks are incomplete.');const f={faceAspect:h/w,eyeSpan:dist(33,263)/w,eyeOpen:(dist(159,145)+dist(386,374))/(2*h),noseLength:dist(6,1)/h,mouthWidth:dist(61,291)/w,mouthOpen:dist(13,14)/h,jawWidth:dist(234,454)/w,lowerFace:dist(152,1)/h};return{features:f,landmarks:L,confidence:Math.min(1,L.length/400)}}
 function v4Stats(slot,p){const names={faceAspect:'Face height / width',eyeSpan:'Inter-eye span / width',eyeOpen:'Eye opening / height',noseLength:'Nose length / height',mouthWidth:'Mouth width / face',mouthOpen:'Mouth opening / height',jawWidth:'Jaw width / face',lowerFace:'Lower-face length / height'};v4$('v4Stats'+slot).innerHTML=Object.entries(p.features).map(([k,v])=>`<div class="v4-stat"><b>${v.toFixed(3)}</b><span>${names[k]}</span></div>`).join('')}
 async function v4Analyze(slot){if(!V4.images[slot])throw new Error(`Upload Image ${slot} first.`);const m=await v4LoadModel(),im=V4.images[slot].img,res=m.detect(im);if(!res.faceLandmarks||!res.faceLandmarks.length)throw new Error(`No face detected in Image ${slot}. Try a clear, front-facing image.`);const p=v4Profile(res.faceLandmarks[0]);V4.profiles[slot]=p;v4Stats(slot,p);v4SetStatus('v4Status'+slot,`Face landmarks detected · ${res.faceLandmarks[0].length} points · geometry profile ready.`);return p}
+async function v4SwapLoadSource(file){
+ if(!file||!file.type.startsWith('image/'))throw new Error('Choose a valid image file.');
+ const url=URL.createObjectURL(file),img=new Image();
+ try{
+  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('The selected source image could not be decoded.'));img.src=url});
+  if(V4.swap.url)URL.revokeObjectURL(V4.swap.url);
+  V4.swap={image:img,url,name:file.name,landmarks:null,profile:null,enabled:false};
+  v4$('v4SwapToggle').disabled=true;v4$('v4SwapToggle').textContent='Enable live face warp';
+  const preview=v4$('v4SwapPreview');preview.src=url;preview.hidden=false;
+  v4$('v4SwapAnalyze').disabled=false;
+  v4$('v4SwapStatus').textContent=`Loaded locally · ${img.naturalWidth} × ${img.naturalHeight} · ${file.name}. Extract landmarks to continue.`;
+  v4$('v4SwapStats').innerHTML='<div class="v4-stat"><b>LOADED</b><span>Source image</span></div><div class="v4-stat"><b>WAITING</b><span>Landmark points</span></div>';
+ }catch(e){URL.revokeObjectURL(url);throw e}
+}
+async function v4SwapAnalyzeSource(){
+ if(!V4.swap.image)throw new Error('Select a reference face image first.');
+ v4$('v4SwapStatus').textContent='Loading image landmark model and analyzing source locally…';
+ const model=await v4LoadModel(),result=model.detect(V4.swap.image);
+ if(!result.faceLandmarks||!result.faceLandmarks.length)throw new Error('No face detected. Choose a clear, front-facing image with one visible face.');
+ const landmarks=result.faceLandmarks[0],profile=v4Profile(landmarks);
+ V4.swap.landmarks=landmarks;V4.swap.profile=profile;
+ v4$('v4SwapStats').innerHTML=`<div class="v4-stat"><b>READY</b><span>Source image</span></div><div class="v4-stat"><b>${landmarks.length}</b><span>Landmark points</span></div>`;
+ v4$('v4SwapStatus').textContent=`Source landmarks extracted · ${landmarks.length} points · ${profile.confidence.toFixed(2)} structural completeness score. Image remains on this device.`;
+ v4$('v4SwapToggle').disabled=false;
+ return profile
+}
 function v4Compare(){const a=V4.profiles.A,b=V4.profiles.B;if(!a||!b)throw new Error('Analyze both images before comparison.');const weights={faceAspect:1.2,eyeSpan:1.3,eyeOpen:.7,noseLength:1,mouthWidth:1.1,mouthOpen:.5,jawWidth:1.2,lowerFace:.8};let total=0,weight=0,rows=[];for(const k in weights){const scale=Math.max(Math.abs(a.features[k]),Math.abs(b.features[k]),.08),d=Math.abs(a.features[k]-b.features[k])/scale;total+=Math.min(d,1)*weights[k];weight+=weights[k];rows.push({k,d})}const score=Math.round(100*(1-total/weight));v4$('v4MatchScore').textContent=`${score}% geometric similarity`;rows.sort((x,y)=>x.d-y.d);const labels={faceAspect:'overall face aspect ratio',eyeSpan:'inter-eye spacing',eyeOpen:'eye opening',noseLength:'nose length ratio',mouthWidth:'mouth width ratio',mouthOpen:'mouth opening',jawWidth:'jaw width ratio',lowerFace:'lower-face proportion'};v4$('v4MatchReasons').textContent='Closest matching measurements: '+rows.slice(0,3).map(x=>labels[x.k]).join(', ')+'. Largest differences: '+rows.slice(-2).reverse().map(x=>labels[x.k]).join(' and ')+'. Score is a simple weighted geometric-distance indicator, not a probability, identity match, or biometric verification.'}
 function v4Filters(){const val=id=>+v4$(id).value;const im=V4.images.A&&V4.images.A.img;const hue=val('v4Hue'),sat=val('v4Sat'),bright=val('v4Bright'),contrast=val('v4Contrast'),blur=val('v4Blur');v4$('v4HueVal').textContent=hue+'°';v4$('v4SatVal').textContent=sat+'%';v4$('v4BrightVal').textContent=bright+'%';v4$('v4ContrastVal').textContent=contrast+'%';v4$('v4BlurVal').textContent=blur+'px';v4$('v4SharpVal').textContent=val('v4Sharp');if(im){const c=v4CanvasProcessed(),out=v4$('v4PreviewCanvasA');out.width=c.width;out.height=c.height;out.getContext('2d').drawImage(c,0,0)}}
 function v4CanvasProcessed(){const im=V4.images.A&&V4.images.A.img;if(!im)throw new Error('Upload Image A first.');const c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));const g=c.getContext('2d');g.filter=`hue-rotate(${v4$('v4Hue').value}deg) saturate(${v4$('v4Sat').value}%) brightness(${v4$('v4Bright').value}%) contrast(${v4$('v4Contrast').value}%) blur(${v4$('v4Blur').value}px)`;g.drawImage(im,0,0,c.width,c.height);g.filter='none';const amount=+v4$('v4Sharp').value/100;if(amount>0){const id=g.getImageData(0,0,c.width,c.height),src=id.data,dst=new Uint8ClampedArray(src),w=c.width,h=c.height,k=amount*.65;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=(y*w+x)*4;for(let ch=0;ch<3;ch++){const center=src[i+ch],neighbors=src[i-4+ch]+src[i+4+ch]+src[i-w*4+ch]+src[i+w*4+ch];dst[i+ch]=Math.max(0,Math.min(255,center*(1+4*k)-neighbors*k))}}id.data.set(dst);g.putImageData(id,0,0)}return c}
 function v4Download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function v4Avatar(){const p=V4.profiles.A,ctx=v4$('v4Avatar').getContext('2d'),c=v4$('v4Avatar');ctx.clearRect(0,0,480,480);ctx.fillStyle='#0b1422';ctx.fillRect(0,0,480,480);const f=p?p.features:{faceAspect:1.3,eyeSpan:.42,eyeOpen:.045,noseLength:.2,mouthWidth:.38,jawWidth:.72,lowerFace:.45};const hue=+v4$('v4Hue').value,skin=`hsl(${25+hue*.08} 48% 66%)`,faceW=Math.max(190,Math.min(260,240*f.jawWidth/.72)),faceH=Math.max(250,Math.min(320,285*f.faceAspect/1.3)),cx=240,cy=235,top=cy-faceH/2;ctx.fillStyle=skin;ctx.beginPath();ctx.moveTo(cx-faceW*.43,top+25);ctx.quadraticCurveTo(cx-faceW*.55,top+faceH*.55,cx,top+faceH);ctx.quadraticCurveTo(cx+faceW*.55,top+faceH*.55,cx+faceW*.43,top+25);ctx.quadraticCurveTo(cx,top-25,cx-faceW*.43,top+25);ctx.fill();const eyeGap=faceW*Math.max(.25,Math.min(.55,f.eyeSpan)),eyeY=top+faceH*.42,eyeW=22,eyeH=Math.max(4,Math.min(12,7+f.eyeOpen*40));ctx.fillStyle='#f5eee5';for(const sign of [-1,1]){const x=cx+sign*eyeGap/2;ctx.beginPath();ctx.ellipse(x,eyeY,eyeW,eyeH,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#26374b';ctx.beginPath();ctx.arc(x,eyeY,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5eee5'}ctx.strokeStyle='#704c42';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx,eyeY+12);ctx.lineTo(cx-5,eyeY+faceH*.18);ctx.lineTo(cx+5,eyeY+faceH*.19);ctx.stroke();const mouthY=top+faceH*.76,mw=Math.max(35,Math.min(75,faceW*f.mouthWidth*.45));ctx.strokeStyle='#713f45';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx-mw/2,mouthY);ctx.quadraticCurveTo(cx,mouthY+8+f.mouthOpen*100,cx+mw/2,mouthY);ctx.stroke();ctx.fillStyle='#9ccde0';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('DNYF FACER · SYNTHETIC AVATAR',240,445);v4$('v4AvatarReasons').textContent=p?`Avatar proportions were adjusted using face aspect (${f.faceAspect.toFixed(2)}), jaw-width ratio (${f.jawWidth.toFixed(2)}), inter-eye span (${f.eyeSpan.toFixed(2)}) and mouth-width ratio (${f.mouthWidth.toFixed(2)}). Generic vector template; not an exact likeness.`:'Default template shown. Analyze Image A to adapt geometry.'}
 function v4ExportAvatar(){v4$('v4Avatar').toBlob(b=>b&&v4Download(b,'dnyf-facer-v4-avatar.png'))}
+v4$('v4SwapImage').addEventListener('change',async e=>{try{await v4SwapLoadSource(e.target.files[0])}catch(err){v4$('v4SwapStatus').textContent=err.message}});
+v4$('v4SwapAnalyze').onclick=async()=>{
+ v4$('v4SwapAnalyze').disabled=true;
+ try{await v4SwapAnalyzeSource()}catch(e){v4$('v4SwapStatus').textContent=e.message}
+ finally{v4$('v4SwapAnalyze').disabled=!V4.swap.image}
+};
+v4$('v4SwapToggle').addEventListener('click',async()=>{
+ const b=v4$('v4SwapToggle');
+ if(V4.swap.enabled){
+  V4.swap.enabled=false;V4WarpBuildReset();
+  b.textContent='Enable live face warp';
+  v4$('v4SwapStatus').textContent='Live face warp disabled.';
+  return;
+ }
+ try{
+  if(!V4.swap.landmarks)throw new Error('Extract reference landmarks first.');
+  if(mode!=='cam')throw new Error('Start the camera before enabling live face warp.');
+  S.mp=true;b.disabled=true;b.textContent='Loading live tracker…';
+  await MP.load();
+  if(!MP.ready)throw new Error('Live landmark model unavailable. Check network and reload.');
+  V4.swap.enabled=true;V4WarpBuildReset();
+  b.textContent='Disable live face warp';
+  v4$('v4SwapStatus').textContent='Live geometric face warp active. Keep both faces front-facing and similarly sized.';
+ }catch(e){
+  V4.swap.enabled=false;b.textContent='Enable live face warp';
+  v4$('v4SwapStatus').textContent=e.message;
+ }finally{b.disabled=!V4.swap.landmarks}
+});
 ['v4ImageA','v4ImageB'].forEach((id,i)=>v4$(id).addEventListener('change',async e=>{const slot=i?'B':'A';try{await v4LoadImage(e.target.files[0],slot);if(slot==='A')v4Avatar()}catch(err){v4SetStatus('v4Status'+slot,err.message)}}));
 v4$('v4Analyze').onclick=async()=>{try{await v4Analyze('A');v4Avatar();if(V4.images.B)await v4Analyze('B')}catch(e){v4SetStatus('v4ModelStatus',e.message)}};
 v4$('v4Compare').onclick=()=>{try{v4Compare()}catch(e){v4SetStatus('v4ModelStatus',e.message)}};
@@ -587,7 +969,7 @@ v4$('v4Compress').onclick=()=>{try{const im=V4.images.A&&V4.images.A.img;if(!im)
 v4Avatar();
 
 /* Public API */
-window.FaceAI={version:'4.0.0',start:startCam,simulate:startSim,stop,on:fn=>addEventListener('faceai',e=>fn(e.detail)),get records(){return rec},get intelligence(){return Intelligence.latest},get capabilities(){return ['MediaPipe face landmarks','52 blendshape coefficients','facial action-signal estimation','temporal blink and pattern events','head-pose estimation','approximate iris gaze','adaptive fallback tracking','Kalman and optical-flow fusion','explainable @Thinking signal synthesis','image landmark geometry profiles','weighted facial proportion comparison (non-identifying)','appearance filter simulation','geometry-guided synthetic avatar','image compression and export','model adapter interface','session export']},thinking:Think,registerModel,getModels:()=>Array.from(ModelAdapters.keys()),runModelAdapters};
+window.FaceAI={version:'4.1.0',start:startCam,simulate:startSim,stop,on:fn=>addEventListener('faceai',e=>fn(e.detail)),get records(){return rec},get intelligence(){return Intelligence.latest},get capabilities(){return ['adaptive performance governor','One Euro landmark smoothing','neutral-face expression calibration','configurable camera resolution and frame rate','settings export, import and reset','MediaPipe face landmarks','52 blendshape coefficients','facial action-signal estimation','temporal blink and pattern events','head-pose estimation','approximate iris gaze','adaptive fallback tracking','Kalman and optical-flow fusion','explainable @Thinking signal synthesis','image landmark geometry profiles','weighted facial proportion comparison (non-identifying)','appearance filter simulation','geometry-guided synthetic avatar','image compression and export','model adapter interface','session export']},thinking:Think,registerModel,getModels:()=>Array.from(ModelAdapters.keys()),runModelAdapters};
 layout(640,480);sync();if(S.mp)MP.load();if(S.send&&S.url)Link.connect();requestAnimationFrame(loop);
 
 </script></body></html>
