@@ -197,6 +197,7 @@ button,input,select{font:inherit} button{cursor:pointer;color:inherit} button:fo
      <label class="chk">Apply neutral-face calibration<input type="checkbox" data-k="calib"></label>
      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button class="btn small primary" id="calStart" type="button">Calibrate (2 s)</button><button class="btn small" id="calClear" type="button">Clear calibration</button></div>
      <label class="chk">Show performance overlay<input type="checkbox" data-k="hud"></label>
+     <label class="chk">Soft face-swap edge (turn off for more speed)<input type="checkbox" data-k="swapSoft"></label>
      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><button class="btn small" id="setExp" type="button">Export settings</button><button class="btn small" id="setImp" type="button">Import settings</button><button class="btn small danger" id="setRst" type="button">Reset all</button></div><input type="file" id="setFile" accept="application/json" hidden>
      <p class="note">Calibration data stays in this browser. Smoothing and the performance profile apply to the landmark runtime.</p>
     </div>
@@ -346,7 +347,8 @@ const MP={ready:false,loading:false,lm:null,lastDetectAt:0,lastResult:null,
   catch(e){this.lastResult=null;this.lm=null;Smooth.x=null;return null}
   Perf.noteDetect(performance.now()-td);
   const L0=r.faceLandmarks&&r.faceLandmarks[0];
-  if(!L0){this.lm=null;this.lastResult=null;Smooth.x=null;return null}
+  if(!L0){if(!this.miss)this.miss=t;if(t-this.miss<250)return this.lastResult;this.lm=null;this.lastResult=null;Smooth.x=null;return null}
+  this.miss=0;
   const L=Smooth.apply(L0,t);
   let a=1,b=0,c=1,d=0;
   for(const p of L){if(p.x<a)a=p.x;if(p.x>b)b=p.x;if(p.y<c)c=p.y;if(p.y>d)d=p.y}
@@ -477,7 +479,7 @@ class Sim{
   this.truth=this.pos(this.p)}}
 
 /* ---------- Application ---------- */
-let S={ov:{box:1,trail:1,vel:1,mesh:1,cont:1},mirror:1,res:160,rv:4,url:'',send:0,facing:'user',mp:1,sen:0,avatar:0,intel:1,plugins:0,profile:'auto',smooth:5,camW:640,camFps:60,calib:1,hud:0};
+let S={ov:{box:1,trail:1,vel:1,mesh:1,cont:1},mirror:1,res:160,rv:4,url:'',send:0,facing:'user',mp:1,sen:0,avatar:0,intel:1,plugins:0,profile:'auto',smooth:5,camW:640,camFps:60,calib:1,hud:0,swapSoft:1};
 try{const s=JSON.parse(localStorage.getItem('faceai-settings2')||'{}');S={...S,...s,ov:{...S.ov,...(s.ov||{})}}}catch(e){}
 S.sen=0;
 const save=()=>{try{localStorage.setItem('faceai-settings2',JSON.stringify(S))}catch(e){}};
@@ -555,7 +557,7 @@ function avatar(L,s,k){
 
 const V4Warp={triangles:null,last:0,error:false,points:null,layer:null,mask:null};
 function V4WarpBuildReset(){
- V4Warp.triangles=null;V4Warp.last=0;V4Warp.error=false;V4Warp.points=null;
+ V4Warp.triangles=null;V4Warp.last=0;V4Warp.error=false;V4Warp.points=null;V4Warp.ready=false;V4Warp.gap=0;
 }
 function V4WarpBuildTriangles(){
  const FL=MP.mod&&MP.mod.FaceLandmarker,edges=FL&&FL.FACE_LANDMARKS_TESSELATION;
@@ -593,8 +595,10 @@ function V4WarpTriangle(ctx,img,srcPts,dstPts){
  }finally{ctx.restore()}
 }
 function V4WarpRender(target,now){
- if(!V4.swap.enabled||!target||!V4.swap.image||!V4.swap.landmarks||now-V4Warp.last<50)return;
- const dt=V4Warp.last?Math.min(now-V4Warp.last,100):50;V4Warp.last=now;
+ if(!V4.swap.enabled||!target||!V4.swap.image||!V4.swap.landmarks)return;
+ if(V4Warp.ready&&V4Warp.layer&&now-V4Warp.last<(V4Warp.gap||0)){cx.save();try{cx.globalAlpha=.98;cx.drawImage(V4Warp.layer,0,0,dw,dh)}finally{cx.restore()}return}
+ const tr0=performance.now();
+ const dt=V4Warp.last?Math.min(now-V4Warp.last,100):33;V4Warp.last=now;
  try{
   const tris=V4Warp.triangles||V4WarpBuildTriangles();
   const src=V4.swap.landmarks,img=V4.swap.image;
@@ -602,7 +606,7 @@ function V4WarpRender(target,now){
   if(!V4Warp.points||V4Warp.points.length!==target.length){
    V4Warp.points=target.map(p=>({x:p.x,y:p.y,z:p.z||0}));
   }else{
-   const a=1-Math.exp(-dt/75);
+   const a=1-Math.exp(-dt/(S.smooth?25:75));
    for(let i=0;i<target.length;i++){
     const p=target[i],q=V4Warp.points[i];
     q.x+=(p.x-q.x)*a;q.y+=(p.y-q.y)*a;q.z+=((p.z||0)-q.z)*a;
@@ -634,7 +638,7 @@ function V4WarpRender(target,now){
 
   mx.setTransform(1,0,0,1,0,0);mx.globalAlpha=1;
   mx.globalCompositeOperation='source-over';mx.clearRect(0,0,dw,dh);
-  mx.filter='blur(7px)';mx.fillStyle='#fff';
+  mx.filter=S.swapSoft?'blur(7px)':'none';mx.fillStyle='#fff';
   mx.beginPath();
   ids.forEach((i,j)=>{const x=live[i].x*dw,y=live[i].y*dh;j?mx.lineTo(x,y):mx.moveTo(x,y)});
   mx.closePath();mx.fill();mx.filter='none';
@@ -646,6 +650,7 @@ function V4WarpRender(target,now){
   cx.save();
   try{cx.globalAlpha=.98;cx.drawImage(layer,0,0,dw,dh)}
   finally{cx.restore()}
+  V4Warp.ready=true;V4Warp.gap=clamp((performance.now()-tr0)*1.3,0,66);
 
   if(V4Warp.error){
    V4Warp.error=false;
@@ -664,7 +669,7 @@ function draw(src,s){
  cx.save();if(mir){cx.translate(dw,0);cx.scale(-1,1)}
  cx.drawImage(src,0,0,dw,dh);cx.lineWidth=2;cx.lineCap='butt';
  const L=S.mp&&mode==='cam'&&MP.ready?MP.lm:null;
- if(L&&V4.swap.enabled)v4WarpRender(L,performance.now());
+ if(L&&V4.swap.enabled)try{V4WarpRender(L,performance.now())}catch(e){}
  if(L&&S.avatar)avatar(L,s,k);
  else if(L){const du=new MP.mod.DrawingUtils(cx),FL=MP.mod.FaceLandmarker;
   if(o.mesh)du.drawConnectors(L,FL.FACE_LANDMARKS_TESSELATION,{color:'rgba(108,199,255,.3)',lineWidth:.6});
